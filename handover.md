@@ -1,3 +1,49 @@
+# EcoEnergyCalc 인수인계 — v50-2 (2026-11-23, 저성과 페이지 정리 실행 — 사용자 지시 "진행할 거 다 진행")
+
+## 0-Z1. 통합 20개 (흡수 → 남김, 리다이렉트 스텁. **스텁은 지우지 말 것**)
+- compare/smart-thermostat-vs-programmable → blog/best-thermostat-settings-to-save-money (+FAQ: 스마트 온도조절기 가치, ENERGY STAR 약 8%)
+- compare/solar-lease-vs-buy-vs-loan → blog/solar-panel-cost-2026
+- compare/solar-panels-vs-battery-storage → tools/battery-storage
+- compare/central-heat-vs-space-heater → tools/space-heater-cost-calculator
+- compare/gas-car-vs-hybrid-carbon → tools/car-vs-ev-carbon
+- compare/ev-vs-hybrid-vs-gas → compare/ev-vs-gas-car
+- compare/window-insulation-vs-replacement → compare/double-vs-triple-pane-windows
+- compare/supply-vs-delivery-charges, tools/electric-bill-spike-calculator → tools/bill-increase-breakdown-calculator (+FAQ 2)
+- compare/auxiliary-heat-vs-emergency-heat → tools/heat-pump-aux-heat-calculator
+- compare/spray-foam-vs-fiberglass-insulation → tools/insulation-savings
+- compare/rain-barrel-vs-municipal-water → tools/rainwater-harvesting
+- compare/condensing-vs-non-condensing-furnace → tools/furnace-afue-upgrade-calculator
+- compare/demand-response-vs-time-of-use-vs-solar-battery, blog/demand-response-programs-get-paid-to-save-energy → tools/demand-response-savings-estimator (+FAQ 3)
+- compare/rubs-vs-submetering → blog/is-my-apartment-utility-bill-fair
+- compare/solar-panels-vs-wind-turbine → tools/wind-turbine
+- blog/reduce-carbon-footprint → tools/carbon-footprint
+- blog/is-community-solar-worth-it → tools/community-solar-savings-calculator (+FAQ 2)
+- blog/net-metering-vs-net-billing → tools/net-metering-calculator (+FAQ 2)
+- 옛 페이지 FAQ는 검증 가능한 내용만 다시 써서 옮김. 확인되지 않은 업체 주장(Nest 10~12%, SCE $160 등)은 뺌.
+
+## 0-Z2. noindex 6개 (독립 주제지만 반응 0 → 검색 노출 제외, 페이지·허브 카드는 유지, 사이트맵·llms에서 제외)
+- compare/well-water-vs-city-water, compare/monocrystalline-vs-polycrystalline-solar, compare/on-grid-vs-off-grid-solar, compare/solar-vs-generator, compare/public-transport-vs-car, blog/why-electric-bills-are-rising-ai-data-centers
+- 다시 살리려면 robots 메타를 `index, follow`로 되돌리고 사이트맵에 다시 추가.
+
+## 0-Z3. 유지
+- 노출 신호가 있는 페이지: low-flow-vs-standard-showerhead, front-load-vs-top-load-washer, reduce-electric-bill, how-to-reduce-water-usage-at-home, are-carbon-offsets-worth-it.
+- 여름 주제 5개(계절 탓일 수 있음): ceiling-fan-vs-ac, central-ac-vs-window-unit, whole-house-fan-vs-central-ac, portable-ac-vs-window-ac, how-to-lower-electric-bill-in-summer. 내년 6~8월 데이터로 재판단.
+
+## 0-Z4. 정리 작업
+- 내부 링크: 57개 파일의 링크를 남는 페이지로 교체.
+- 링크 문구 66개를 새 대상에 맞게 수정(예: "Smart Thermostat vs Programmable" → "Best Thermostat Settings").
+- 자기 자신을 가리키게 된 문장 8곳 재작성(일부는 v43 때부터 남아 있던 것).
+- 메인 시즌 블록 문구 3개 수정.
+- 사이트맵 161 → 135, 계산기 64, 색인 대상 비교 페이지 30. llms.txt 숫자 갱신.
+- 도구: `scratchpad/w50/pairs.txt`, `scratchpad/w50/relink.py`. `checks.py`는 이제 noindex 페이지를 사이트맵 누락으로 표시하지 않음.
+- 검증: checks 0건, 계산기 99개 기본값, 바뀐 64페이지 375/1280 정상.
+
+## 0-Z5. 측정
+- Bing: 흡수된 URL의 노출이 남긴 페이지로 옮겨 가는지. 총 클릭이 떨어지지 않는지(기준 816).
+- 구글: 다음 색인 리포트에서 "크롤링됨-미색인" 수와 thermostat 블로그 상태.
+
+---
+
 # EcoEnergyCalc 인수인계 — v50 세션 (2026-11-23, 주간 데이터)
 
 ## 0-Y1. 데이터

@@ -2,7 +2,7 @@
 
 > Free energy cost and carbon footprint calculators for homeowners and renters. Calculate solar savings, electric bills, carbon emissions, insulation ROI, water usage, and more — no signup required. Focused on the U.S. and global audience with an emphasis on practical, actionable results.
 
-EcoEnergyCalc is a collection of 65 free web-based calculators, 50 side-by-side comparisons, and educational articles covering home energy costs, solar and renewables, carbon footprint, and water usage. All calculators run in the browser; the numbers you enter are never sent to a server. The site uses Google Analytics and Google AdSense, which set cookies (see /privacy.html). Content targets English-speaking adults in the U.S. and Europe who want to reduce energy costs and environmental impact.
+EcoEnergyCalc is a collection of 64 free web-based calculators, 30 side-by-side comparisons, and educational articles covering home energy costs, solar and renewables, carbon footprint, and water usage. All calculators run in the browser; the numbers you enter are never sent to a server. The site uses Google Analytics and Google AdSense, which set cookies (see /privacy.html). Content targets English-speaking adults in the U.S. and Europe who want to reduce energy costs and environmental impact.
 
 ## Core Pages
 
@@ -88,7 +88,6 @@ Tools for water usage and rainwater harvesting.
 
 ## Calculators: Energy Savings (Additional)
 
-- [Why Is My Electric Bill So High? Spike Calculator](https://ecoenergycalc.com/tools/electric-bill-spike-calculator.html): Diagnose an electric bill spike by entering bill amounts and usage changes; estimates the cost contribution of AC, EV charging, new appliances, and other common causes
 - [Budget Billing Estimator](https://ecoenergycalc.com/tools/budget-billing-estimator.html): Estimate your levelized monthly payment, seasonal cash-flow difference, and true-up risk range for budget billing or levelized billing plans
 
 ## Blog Articles
@@ -115,12 +114,8 @@ In-depth guides on energy savings, solar, carbon reduction, and environmental to
 - [Are Carbon Offsets Worth It? A Practical Guide](https://ecoenergycalc.com/blog/are-carbon-offsets-worth-it.html): A balanced guide to how carbon offsets work, how to evaluate quality and avoid low-quality credits, and when reducing emissions directly is the better move
 - [Is a Heat Pump Still Worth It in 2026 Without the Tax Credit?](https://ecoenergycalc.com/blog/is-a-heat-pump-worth-it-without-tax-credit.html): New shipment data shows heat pump sales haven't declined despite the federal tax credit expiring — unlike solar. Explains why, and what incentives remain
 - [15 Ways to Reduce Your Electric Bill This Year](https://ecoenergycalc.com/blog/reduce-electric-bill.html): No-cost to high-ROI changes ranked by actual dollar savings
-- [Why Is My Electric Bill Going Up? AI Data Centers, Explained](https://ecoenergycalc.com/blog/why-electric-bills-are-rising-ai-data-centers.html): How AI data center electricity demand is contributing to rising electric bills in 2026, which regions are hit hardest, and what households can do about it
-- [Demand Response Programs: Get Paid to Cut AC Usage This Summer](https://ecoenergycalc.com/blog/demand-response-programs-get-paid-to-save-energy.html): How utility demand response programs work, how much homeowners can earn ($25-$200+/year) for letting utilities cycle their AC during peak summer demand, and whether it's worth the comfort tradeoff
 - [Demand Response Savings Estimator](https://ecoenergycalc.com/tools/demand-response-savings-estimator.html): Estimate annual demand response earnings for AC-cycling, smart thermostat BYOT, or battery/EV enrollment programs
-- [Demand Response vs Time-of-Use vs Solar+Battery](https://ecoenergycalc.com/compare/demand-response-vs-time-of-use-vs-solar-battery.html): Side-by-side comparison of three ways homeowners can save or earn money through grid programs
 - [How to Reduce Water Usage at Home: 14 High-Impact Changes](https://ecoenergycalc.com/blog/how-to-reduce-water-usage-at-home.html): Evidence-based water conservation methods ranked by gallons saved, with costs and payback periods
-- [Practical Ways to Reduce Your Carbon Footprint](https://ecoenergycalc.com/blog/reduce-carbon-footprint.html): High-impact personal actions ranked by actual CO₂ savings, with real numbers
 - [Solar Panel Cost in 2026: What Homeowners Actually Pay](https://ecoenergycalc.com/blog/solar-panel-cost-2026.html): Real installed cost by system size and state, 30% ITC breakdown, financing options, and whether solar is worth it in 2026
 - [Is Budget Billing Worth It? What Levelized Billing Actually Does](https://ecoenergycalc.com/blog/is-budget-billing-worth-it.html): How budget billing and levelized billing actually work, why they smooth your bill without lowering it, true-up reconciliation risk, and the 2026 state rules (like Indiana's HEA 1002) changing how utilities offer these plans
 
@@ -128,27 +123,18 @@ In-depth guides on energy savings, solar, carbon reduction, and environmental to
 
 Side-by-side comparisons of solar financing, technology, and renewable energy choices.
 
-- [Solar Lease vs Buy vs Loan](https://ecoenergycalc.com/compare/solar-lease-vs-buy-vs-loan.html): Full comparison of solar financing options — ownership, tax credit eligibility, and long-term cost differences
-- [Solar Panels vs Home Wind Turbine](https://ecoenergycalc.com/compare/solar-panels-vs-wind-turbine.html): When solar and wind make sense for residential use — cost, output, and viability by location
-- [Solar Panels vs Battery Storage](https://ecoenergycalc.com/compare/solar-panels-vs-battery-storage.html): Whether adding a battery to solar is financially justified based on net metering policy and utility rates
-- [Monocrystalline vs Polycrystalline Solar Panels](https://ecoenergycalc.com/compare/monocrystalline-vs-polycrystalline-solar.html): Efficiency, cost, and space requirements compared for both solar cell technologies
-- [On-Grid vs Off-Grid Solar](https://ecoenergycalc.com/compare/on-grid-vs-off-grid-solar.html): Cost and practicality comparison of grid-tied, off-grid, and hybrid solar systems
-- [Solar + Battery vs Generator](https://ecoenergycalc.com/compare/solar-vs-generator.html): Backup power comparison — upfront cost, operating cost, and long-term economics
 
 ## Compare: Transport & Carbon
 
 - [EV vs Gas Car](https://ecoenergycalc.com/compare/ev-vs-gas-car.html): Full 5-year cost and carbon comparison of electric vs gasoline vehicles
-- [EV vs Hybrid vs Gas Car](https://ecoenergycalc.com/compare/ev-vs-hybrid-vs-gas.html): Annual fuel and maintenance costs for all three powertrain options
 - [Electric Bike vs Car](https://ecoenergycalc.com/compare/electric-bike-vs-car.html): Cost and carbon comparison for urban commuters considering an e-bike
 - [Driving vs Flying: Carbon Footprint](https://ecoenergycalc.com/compare/driving-vs-flying-carbon.html): CO₂ comparison by distance, occupancy, and transport mode
-- [Public Transport vs Car](https://ecoenergycalc.com/compare/public-transport-vs-car.html): Full cost and carbon comparison for urban commuters
 
 ## Compare: Home Heating & Cooling
 
 - [Heat Pump vs Furnace vs Gas Boiler](https://ecoenergycalc.com/compare/heat-pump-vs-furnace-vs-boiler.html): Installation cost, annual operating cost, and efficiency comparison for all three heating systems
 - [Central AC vs Window AC Unit](https://ecoenergycalc.com/compare/central-ac-vs-window-unit.html): When central air conditioning is worth the cost vs. window or portable units
 - [Electric Heat vs Gas Heat](https://ecoenergycalc.com/compare/electric-heat-vs-gas-heat.html): Regional cost comparison formula and crossover point for electric vs gas heating
-- [Smart Thermostat vs Programmable Thermostat](https://ecoenergycalc.com/compare/smart-thermostat-vs-programmable.html): Cost, savings, and payback comparison for both thermostat types
 - [Portable AC vs Window AC Unit](https://ecoenergycalc.com/compare/portable-ac-vs-window-ac.html): Efficiency and cost comparison — when portable units make sense over window ACs
 
 ## Compare: Kitchen & Appliances
@@ -163,7 +149,6 @@ Side-by-side comparisons of solar financing, technology, and renewable energy ch
 
 ## Compare: Lighting & Home Efficiency
 
-- [Spray Foam vs Fiberglass Insulation](https://ecoenergycalc.com/compare/spray-foam-vs-fiberglass-insulation.html): R-value, air sealing, cost, and when each insulation type is the right choice
 - [Double vs Triple Pane Windows](https://ecoenergycalc.com/compare/double-vs-triple-pane-windows.html): Energy savings, comfort, and payback comparison for window upgrade decisions
 - [Solar Water Heater vs Electric](https://ecoenergycalc.com/compare/solar-water-heater-vs-electric.html): Solar thermal vs heat pump water heater economics in 2026
 
@@ -177,10 +162,7 @@ Side-by-side comparisons of solar financing, technology, and renewable energy ch
 ## Compare: Heating, Cooling & Appliances (Additional)
 
 - [Ceiling Fan vs AC](https://ecoenergycalc.com/compare/ceiling-fan-vs-ac.html): Cost comparison of ceiling fans vs air conditioning — when fans save money and how to use both together to cut summer bills
-- [Central Heat vs Space Heater](https://ecoenergycalc.com/compare/central-heat-vs-space-heater.html): When space heaters actually save money vs central heat — break-even calculator by fuel type and thermostat setback
 - [Train vs Plane Carbon Footprint](https://ecoenergycalc.com/compare/train-vs-plane-carbon.html): CO2 emissions comparison for rail vs air travel by distance, class, and train type
-- [Gas Car vs Hybrid Carbon Footprint](https://ecoenergycalc.com/compare/gas-car-vs-hybrid-carbon.html): Annual CO2 savings and fuel cost comparison when switching from a gas car to a hybrid
-- [Window Insulation vs Window Replacement](https://ecoenergycalc.com/compare/window-insulation-vs-replacement.html): Cost, savings, and payback comparison of window film vs full replacement
 
 
 
@@ -192,8 +174,6 @@ Side-by-side comparisons of solar financing, technology, and renewable energy ch
 ## Compare: Water, Solar & Appliances (Additional)
 
 - [Low-Flow vs Standard Showerhead](https://ecoenergycalc.com/compare/low-flow-vs-standard-showerhead.html): Water, energy, and cost savings calculator comparing 1.5-2.0 GPM low-flow showerheads to 2.5 GPM standard models
-- [Rain Barrel vs Municipal Water](https://ecoenergycalc.com/compare/rain-barrel-vs-municipal-water.html): Cost and payback calculator for rain barrel water harvesting vs municipal water for outdoor irrigation
-- [Well Water vs City Water](https://ecoenergycalc.com/compare/well-water-vs-city-water.html): Cost breakeven calculator comparing well drilling cost against ongoing municipal water bills, plus well water treatment and resale considerations
 - [Solar Shingles vs Solar Panels](https://ecoenergycalc.com/compare/solar-shingles-vs-solar-panels.html): Cost per watt, efficiency, and payback period comparison between building-integrated solar shingles and traditional rooftop panels
 - [Front-Load vs Top-Load Washer](https://ecoenergycalc.com/compare/front-load-vs-top-load-washer.html): Energy and water cost comparison between front-load and top-load washing machines by laundry frequency
 - [Whole-House Fan vs Central AC](https://ecoenergycalc.com/compare/whole-house-fan-vs-central-ac.html): Operating cost and cooling capability comparison, with guidance on climate suitability for whole-house fans vs air conditioning
