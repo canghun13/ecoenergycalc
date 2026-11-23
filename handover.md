@@ -1,3 +1,42 @@
+# EcoEnergyCalc 인수인계 — v50 세션 (2026-11-23, 주간 데이터)
+
+## 0-Y1. 데이터
+- GSC 실적 파일은 이번에 없음. 색인 리포트만 받음.
+  - **"크롤링됨-미색인" 12개에 `blog/best-thermostat-settings-to-save-money.html`(11/15 크롤)이 새로 들어옴** → Bing 1위 페이지조차 구글이 크롤한 뒤 색인에서 뺌. 페이지 문제가 아니라 사이트 단위 품질 판정이 계속되고 있다는 가장 강한 신호.
+  - "발견됨-미색인" 23개: 10월 이후 신규 전부와 terms.html.
+- Bing: 노출 28,163 → 31,702(+3,539), 클릭 747 → 816(+69).
+  - thermostat 블로그 +1,115 노출 / +20 클릭: CTR이 4.0% → 3.4%로 떨어짐. 노출은 느는데 클릭이 따라오지 못함.
+  - ai-water +1,009 노출 / +9 클릭. "per day" 27 @7.9, "chatgpt per day" 25 @7.5로, v45 보강이 잡히기 시작함.
+  - 11월 신규 계산기 7개는 Bing 페이지 리포트에도 아직 거의 없음(gas-fireplace 5노출만) → Bing 색인도 느림.
+- GA(10/26~11/22): 활성 1,314(+5%). google 3명, direct 547(증가).
+
+## 0-Y2. ✅ 보강
+- `blog/how-to-lower-your-heating-bill.html`
+  - 신규 쿼리 "how can i lower my heating bill without freezing?"(15 @7.3)에 맞춰 섹션 "How to Lower the Bill Without Freezing" 추가: 전기담요 15¢/밤, 공간 히터 28¢/시간, 외풍, 습도 30~40%, 세트백 시간, 64°F/55°F 하한. 수치는 기존 전기담요 블로그·central-heat-vs-space-heater와 동일하게 맞춤.
+  - FAQ 1개 추가. 오해 소지가 있던 h2 "The Tax Credit Opportunity in 2026" → "Federal Tax Credits Ended in 2026: What's Left"(본문은 원래부터 종료 사실을 적고 있었음).
+- `compare/propane-vs-natural-gas.html`: "propane vs gasoline cost"(15 @10.6) 대응 FAQ 추가. 프로판 91,500 vs 가솔린 약 120,000 BTU/gal → 같은 에너지 기준으로 싸려면 가솔린 가격의 약 76% 이하여야 함. 이 페이지는 FAQ 섹션이 처음 생김.
+- 두 페이지 사이트맵 lastmod를 11-23으로.
+
+## 0-Y3. 신규를 하지 않은 이유
+- 11월에 만든 계산기 7개가 구글에서는 크롤조차 안 되고 Bing 색인도 아직이라, 지금 페이지를 더 늘려도 효과가 거의 없고, 대량 생성 판정이 맞다면 오히려 불리함. 이번 주 Bing 신규 쿼리도 기존 페이지 보강으로 처리 가능한 것뿐이었음. 확장 전략 자체는 유지.
+
+## 0-Y4. 사용자 결정 필요: 저성과 페이지 정리(가지치기) 제안
+- 6~9월에 발행됐는데 최근 4주 GA 조회 3회 이하이고 Bing 누적 노출 30 미만인 페이지가 36개, 대부분 compare.
+- 여름 주제(AC·선풍기·여름 전기요금)는 계절 탓일 수 있으므로 제외하고 판단할 것.
+- 선택지:
+  - ① 겹치는 주제는 통합(v43 방식).
+  - ② 독립성이 약한 페이지는 noindex.
+  - ③ 유지하고 품질 보강.
+- 구글 품질 판정이 사이트 전체에 걸려 있을 때 저가치 페이지 비중을 줄이는 것은 일반적인 대응이지만, 확장 전략과 상충하므로 사용자 결정 사항.
+- 목록 재생성: GA 페이지 제목 조회수 + Bing 페이지 리포트로 계산(이번 세션 코드 참조).
+- 해당 페이지(통합·noindex 검토 대상, 날짜는 발행일):
+  - compare: smart-thermostat-vs-programmable, solar-lease-vs-buy-vs-loan, solar-panels-vs-battery-storage, central-heat-vs-space-heater, gas-car-vs-hybrid-carbon, window-insulation-vs-replacement, well-water-vs-city-water, supply-vs-delivery-charges, auxiliary-heat-vs-emergency-heat(9/4), ev-vs-hybrid-vs-gas, monocrystalline-vs-polycrystalline-solar, on-grid-vs-off-grid-solar, solar-vs-generator, spray-foam-vs-fiberglass-insulation, rain-barrel-vs-municipal-water, condensing-vs-non-condensing-furnace, demand-response-vs-time-of-use-vs-solar-battery, low-flow-vs-standard-showerhead, public-transport-vs-car, rubs-vs-submetering, solar-panels-vs-wind-turbine, front-load-vs-top-load-washer
+  - 여름 주제(계절 판단 보류): ceiling-fan-vs-ac, central-ac-vs-window-unit, whole-house-fan-vs-central-ac, portable-ac-vs-window-ac, blog/how-to-lower-electric-bill-in-summer
+  - blog: reduce-carbon-footprint, why-electric-bills-are-rising-ai-data-centers, demand-response-programs-get-paid-to-save-energy, is-community-solar-worth-it, net-metering-vs-net-billing, reduce-electric-bill, how-to-reduce-water-usage-at-home, are-carbon-offsets-worth-it
+  - tools: electric-bill-spike-calculator
+
+---
+
 # EcoEnergyCalc 인수인계 — v49 (2026-11-18, 색인 전체 점검)
 
 ## 0-X1. 점검 결과 (기술적으로 색인을 막는 요소는 없음)
