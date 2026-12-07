@@ -1,3 +1,37 @@
+# EcoEnergyCalc 인수인계 — v52 세션 (2026-12-07, 주간 데이터)
+
+## 0-AB1. 데이터 (Bing 페이지·키워드는 11/23 대비 2주치)
+- Bing 누적: 노출 31,702 → 35,454(+3,752), 클릭 816 → 863(+47). 2주 증분 CTR 약 1.3% — 11월 초 2%대보다 낮음.
+  - ai-water +1,029 노출 / +7 클릭. "per prompt" 334 @4.7에 클릭 3, "per day" 77 @7.6과 "chatgpt per day" 34 @8.0은 클릭 0.
+  - thermostat 블로그 +1,005 노출 / +22 클릭(증분 CTR 2.2%). heating-cost-by-fuel +453 노출 / 클릭 순증 없음.
+  - furnace-efficiency-rule-2028: +122 노출, CTR 7.3%. 신규 쿼리 "70 % furnace banned"(@1.0), "when the last day of 80% furnace end"(@2.0).
+  - pellet 계산기 "wood pellet vs propane heat cost calculator" 4클릭 @1.0, gas-fireplace "is it more expensive to run a gas fireplace then your furnace" @4.5 클릭 → 11월 신규가 Bing에서 잡히기 시작.
+- GSC: 하루 노출 6~11. "크롤링됨-미색인" 18(solar-vs-generator 10/30분, DR estimator 7/24분 추가), "발견됨-미색인" 22.
+- GA(11/9~12/6): 활성 1,214(-5%). bing 245, ddg 172, yahoo 83(모두 감소), direct 616(증가).
+
+## 0-AB2. ✅ 보강
+- **2028 퍼니스 규정 최신화** (`blog/furnace-efficiency-rule-2028.html`, `tools/furnace-afue-upgrade-calculator.html`)
+  - 본문에 "DOE가 2025년 말 규정을 유지했다"는 **사실 오류**가 있었음. 실제로 유지 판결을 낸 것은 D.C. 순회항소법원(2025.11) → 수정.
+  - "Where the rule stands (December 2026)" 추가:
+    - 2026.2~4: AGA·APGA·NPGA가 2030.1.1 이후로 연기를 청원, DOE가 의견 수렴(4/27).
+    - 2026.6.8: 대법원이 항소심 판결을 파기 환송. 규정은 유효한 상태로 재심리.
+    - 연기에 대한 최종 결정은 확인되지 않음.
+  - FAQ 추가: 블로그 "Is the 80% furnace ban still happening?", 계산기 "Could the 2028 furnace rule be delayed?". lastmod 12-07.
+  - ⚠ 이후 DOE의 연기 결정이나 D.C. 순회항소법원 재판결이 나오면 반드시 갱신할 것(이 페이지의 핵심 쿼리가 날짜 관련).
+- **ai-water 제목·설명 CTR 실험**
+  - 제목: "How Much Water Does AI Use Per Prompt? 0.3 mL to 45 mL, Explained"
+  - 설명: ChatGPT 0.32 / Gemini 0.26 / Mistral 45 mL, 하루 약 80만 L
+  - 기준선: 누적 7,841 / 85 / 1.08%, 최근 2주 증분 CTR 0.7%. 2~3주 뒤 증분 CTR로 판단하고, 나빠지면 이전 제목("…Per Prompt & Per Day? ChatGPT vs Gemini")으로 복구.
+
+## 0-AB3. 신규 보류 (3주째)
+- Bing 신규 쿼리가 모두 기존 페이지로 커버됨. 11월 신규가 이제 막 Bing에 잡히기 시작한 단계. 다음 주 신규 쿼리를 보고 재개 판단.
+
+## 0-AB4. 작업 환경
+- 예전 scratchpad 경로는 사용 중지됨. 작업 파일은 `/home/claude/work/`(faqlib.py, checks.py, lay.js 복사본).
+- 업로드 파일은 `/mnt/user-data/uploads/`, 이전 첨부는 `/mnt/user-data/attachments/<id>/`.
+
+---
+
 # EcoEnergyCalc 인수인계 — v51 세션 (2026-11-30, 주간 데이터)
 
 ## 0-AA1. 데이터
