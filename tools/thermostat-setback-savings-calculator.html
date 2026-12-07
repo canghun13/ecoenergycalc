@@ -42,7 +42,7 @@
             <h2>Thermostat Setback Savings</h2>
             <div class="form-group">
               <label for="ts-cost">Yearly Heating Cost ($)</label>
-              <input type="number" id="ts-cost" value="900" min="50" max="20000" step="10" />
+              <input type="number" id="ts-cost" value="900" min="50" max="20000" step="10" required />
               <small style="color:var(--text-muted);">Add up last winter's gas, oil, propane or electric heating bills. Not sure? Our <a href="/blog/how-much-does-it-cost-to-heat-a-house.html">heating cost by house size</a> tables give a typical figure.</small>
             </div>
             <div class="form-group">
@@ -65,7 +65,7 @@
             </div>
             <div class="form-group">
               <label for="ts-now">Your Current Setting, All Day (°F)</label>
-              <input type="number" id="ts-now" value="70" min="55" max="80" step="1" />
+              <input type="number" id="ts-now" value="70" min="55" max="80" step="1" required />
             </div>
             <div class="form-group">
               <label for="ts-home">New Setting When Home and Awake (°F)</label>
@@ -77,7 +77,7 @@
             </div>
             <div class="form-group">
               <label for="ts-nighth">Night Hours</label>
-              <input type="number" id="ts-nighth" value="8" min="0" max="14" step="0.5" />
+              <input type="number" id="ts-nighth" value="8" min="0" max="14" step="0.5" required />
             </div>
             <div class="form-group">
               <label for="ts-away">Away Setting (°F)</label>
@@ -85,11 +85,11 @@
             </div>
             <div class="form-group">
               <label for="ts-awayh">Hours Away Per Day</label>
-              <input type="number" id="ts-awayh" value="9" min="0" max="14" step="0.5" />
+              <input type="number" id="ts-awayh" value="9" min="0" max="14" step="0.5" required />
             </div>
             <div class="form-group">
               <label for="ts-awayd">Days Away Per Week</label>
-              <input type="number" id="ts-awayd" value="5" min="0" max="7" step="1" />
+              <input type="number" id="ts-awayd" value="5" min="0" max="7" step="1" required />
             </div>
             <button class="btn-primary" onclick="calcSetback()">Calculate My Savings</button>
             <div class="result-box-tool" id="ts-result">
@@ -183,17 +183,19 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcSetback() {
-  var cost = parseFloat(document.getElementById('ts-cost').value) || 900;
+  var cost = numOr(parseFloat(document.getElementById('ts-cost').value), 900);
   var sys = document.getElementById('ts-system').value || 'furnace';
-  var k = (parseFloat(document.getElementById('ts-climate').value) || 1.2) / 100;   // fraction per °F per 8 h
-  var now = parseFloat(document.getElementById('ts-now').value) || 70;
+  var k = (numOr(parseFloat(document.getElementById('ts-climate').value), 1.2)) / 100;   // fraction per °F per 8 h
+  var now = numOr(parseFloat(document.getElementById('ts-now').value), 70);
   var home = parseFloat(document.getElementById('ts-home').value) || now;
   var night = parseFloat(document.getElementById('ts-night').value) || home;
-  var nh = Math.min(Math.max(parseFloat(document.getElementById('ts-nighth').value) || 0, 0), 14);
+  var nh = Math.min(Math.max(numOr(parseFloat(document.getElementById('ts-nighth').value), 0), 0), 14);
   var away = parseFloat(document.getElementById('ts-away').value) || home;
-  var ah = Math.min(Math.max(parseFloat(document.getElementById('ts-awayh').value) || 0, 0), 24 - nh);
-  var ad = Math.min(Math.max(parseFloat(document.getElementById('ts-awayd').value) || 0, 0), 7);
+  var ah = Math.min(Math.max(numOr(parseFloat(document.getElementById('ts-awayh').value), 0), 0), 24 - nh);
+  var ad = Math.min(Math.max(numOr(parseFloat(document.getElementById('ts-awayd').value), 0), 0), 7);
 
   // Degree-hours per week below the current all-day setting
   var homeHours = 168 - nh * 7 - ah * ad;

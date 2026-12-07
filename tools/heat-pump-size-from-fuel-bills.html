@@ -69,7 +69,7 @@
             <div id="hs-dhw-group">
               <div class="form-group">
                 <label for="hs-people">People in the Household</label>
-                <input type="number" id="hs-people" value="3" min="1" max="10" />
+                <input type="number" id="hs-people" value="3" min="1" max="10" required />
               </div>
               <div class="form-group">
                 <label for="hs-summer">Or: Fuel Used in a Typical Summer Month (optional)</label>
@@ -111,7 +111,7 @@
             <div id="hs-custom-group" style="display:none;">
               <div class="form-group">
                 <label for="hs-hdd">Heating Degree Days (base 65°F) per Year</label>
-                <input type="number" id="hs-hdd" value="5500" min="200" max="12000" step="10" />
+                <input type="number" id="hs-hdd" value="5500" min="200" max="12000" step="10" required />
                 <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Free from degreedays.net for the nearest weather station. Use the same 12 months as your fuel figure if you can.</small>
               </div>
               <div class="form-group">
@@ -233,6 +233,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // NOAA 1981-2010 normal heating degree days (base 65F) and ASHRAE 99.6% heating design dry-bulb (F).
 var CITY = {
   boston: { hdd: 5681, design: 8 },
@@ -287,7 +289,7 @@ function calcHeatPumpSize() {
   var eff = (num('hs-eff') || f.eff) / 100;
   var city = document.getElementById('hs-city').value;
   var hdd, design;
-  if (city === 'custom' || !CITY[city]) { hdd = num('hs-hdd') || 5500; design = num('hs-design'); if (design === null) design = 5; }
+  if (city === 'custom' || !CITY[city]) { hdd = numOr(num('hs-hdd'), 5500); design = num('hs-design'); if (design === null) design = 5; }
   else { hdd = CITY[city].hdd; design = CITY[city].design; }
 
   // Hot water: summer-month use x 12, else ~25 gal/person/day x 500 BTU/gal (60F rise),
@@ -297,7 +299,7 @@ function calcHeatPumpSize() {
     var summer = num('hs-summer');
     if (summer !== null && summer > 0) { dhwFuel = summer * 12; dhwHow = 'from your summer use'; }
     else {
-      var people = num('hs-people') || 3;
+      var people = numOr(num('hs-people'), 3);
       dhwFuel = people * 25 * 365 * 500 / 0.67 / f.btu;
       dhwHow = 'estimated for ' + people + (people === 1 ? ' person' : ' people');
     }

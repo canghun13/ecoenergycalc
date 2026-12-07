@@ -51,19 +51,19 @@
             </div>
             <div class="form-group" id="pp-custom-group" style="display:none;">
               <label for="pp-custom-watts">Custom Wattage (W)</label>
-              <input type="number" id="pp-custom-watts" placeholder="e.g. 1100" min="0" />
+              <input type="number" id="pp-custom-watts" placeholder="e.g. 1100" min="0" required />
             </div>
             <div class="form-group">
               <label for="pp-hours">Hours Run Per Day</label>
-              <input type="number" id="pp-hours" placeholder="e.g. 8" min="0" max="24" value="8" />
+              <input type="number" id="pp-hours" placeholder="e.g. 8" min="0" max="24" value="8" required />
             </div>
             <div class="form-group">
               <label for="pp-season">Pool Season Length (days)</label>
-              <input type="number" id="pp-season" placeholder="e.g. 180" min="1" max="365" value="180" />
+              <input type="number" id="pp-season" placeholder="e.g. 180" min="1" max="365" value="180" required />
             </div>
             <div class="form-group">
               <label for="pp-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="pp-rate" value="18" min="0" step="0.1" />
+              <input type="number" id="pp-rate" value="18" min="0" step="0.1" required />
             </div>
             <button class="btn-primary" onclick="calcPoolPump()">Calculate Cost</button>
             <div class="result-box-tool" id="pp-result">
@@ -163,6 +163,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 document.getElementById('pp-type').addEventListener('change', function() {
   document.getElementById('pp-custom-group').style.display = this.value === 'custom' ? 'block' : 'none';
 });
@@ -170,11 +172,11 @@ document.getElementById('pp-type').addEventListener('change', function() {
 function calcPoolPump() {
   const typeSel = document.getElementById('pp-type').value;
   const watts = typeSel === 'custom'
-    ? (parseFloat(document.getElementById('pp-custom-watts').value) || 1500)
+    ? (numOr(parseFloat(document.getElementById('pp-custom-watts').value), 1500))
     : parseFloat(typeSel);
-  const hours = parseFloat(document.getElementById('pp-hours').value) || 8;
-  const seasonDays = parseFloat(document.getElementById('pp-season').value) || 180;
-  const rate = parseFloat(document.getElementById('pp-rate').value) || 18;
+  const hours = numOr(parseFloat(document.getElementById('pp-hours').value), 8);
+  const seasonDays = numOr(parseFloat(document.getElementById('pp-season').value), 180);
+  const rate = numOr(parseFloat(document.getElementById('pp-rate').value), 18);
 
   const kw = watts / 1000;
   const costPerHour = kw * (rate / 100);

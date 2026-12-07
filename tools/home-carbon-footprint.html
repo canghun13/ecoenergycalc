@@ -33,7 +33,7 @@
             <h2>Calculate Home Emissions</h2>
             <div class="form-group">
               <label for="hcf-kwh">Monthly Electricity Usage (kWh)</label>
-              <input type="number" id="hcf-kwh" placeholder="e.g. 900" min="0" />
+              <input type="number" id="hcf-kwh" placeholder="e.g. 900" min="0" required />
             </div>
             <div class="form-group">
               <label for="hcf-grid">Electricity Grid Mix</label>
@@ -46,11 +46,11 @@
             </div>
             <div class="form-group">
               <label for="hcf-gas">Monthly Natural Gas Usage (therms)</label>
-              <input type="number" id="hcf-gas" placeholder="e.g. 50" min="0" value="0" />
+              <input type="number" id="hcf-gas" placeholder="e.g. 50" min="0" value="0" required />
             </div>
             <div class="form-group">
               <label for="hcf-oil">Heating Oil (gallons/year) — if applicable</label>
-              <input type="number" id="hcf-oil" placeholder="e.g. 0" min="0" value="0" />
+              <input type="number" id="hcf-oil" placeholder="e.g. 0" min="0" value="0" required />
             </div>
             <button class="btn-primary" onclick="calcHomeCF()">Calculate Home Emissions</button>
             <div class="result-box-tool" id="hcf-result">
@@ -115,11 +115,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcHomeCF() {
-  const kwh = parseFloat(document.getElementById('hcf-kwh').value) || 0;
+  const kwh = numOr(parseFloat(document.getElementById('hcf-kwh').value), 0);
   const grid = document.getElementById('hcf-grid').value;
-  const gas = parseFloat(document.getElementById('hcf-gas').value) || 0;
-  const oil = parseFloat(document.getElementById('hcf-oil').value) || 0;
+  const gas = numOr(parseFloat(document.getElementById('hcf-gas').value), 0);
+  const oil = numOr(parseFloat(document.getElementById('hcf-oil').value), 0);
 
   const gridFactor = { coal: 0.70, average: 0.386, clean: 0.20, renewable: 0.05 };
   const elecCo2 = kwh * 12 * gridFactor[grid] / 1000;

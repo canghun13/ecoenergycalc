@@ -49,7 +49,7 @@
             </div>
             <div class="form-group">
               <label for="wt-diam">Rotor Diameter (feet)</label>
-              <input type="number" id="wt-diam" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="wt-diam" value="18" min="3" max="60" step="0.5" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">From the spec sheet — the size class just fills in a typical figure. Rotor size matters far more than the kW rating.</small>
             </div>
             <div class="form-group">
@@ -58,11 +58,11 @@
             </div>
             <div class="form-group">
               <label for="wt-speed">Average Annual Wind Speed (mph)</label>
-              <input type="number" id="wt-speed" value="10" min="3" max="25" step="0.1" />
+              <input type="number" id="wt-speed" value="10" min="3" max="25" step="0.1" required />
             </div>
             <div class="form-group">
               <label for="wt-measured">Height That Speed Was Measured At (feet)</label>
-              <input type="number" id="wt-measured" value="33" min="5" max="400" step="1" />
+              <input type="number" id="wt-measured" value="33" min="5" max="400" step="1" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Weather stations and many wind maps report at 33 ft (10 m). If your figure is already at hub height, enter the hub height here.</small>
             </div>
             <div class="form-group">
@@ -71,7 +71,7 @@
             </div>
             <div class="form-group">
               <label for="wt-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="wt-rate" value="18" min="0" step="0.1" />
+              <input type="number" id="wt-rate" value="18" min="0" step="0.1" required />
             </div>
             <div class="form-group">
               <label for="wt-cost">Installed Cost ($, optional)</label>
@@ -159,6 +159,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function wtClass() {
   var v = document.getElementById('wt-class').value.split('|');
   document.getElementById('wt-diam').value = v[0];
@@ -166,9 +168,9 @@ function wtClass() {
 }
 function calcWind() {
   var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
-  var D = num('wt-diam') || 18, kw = num('wt-kw');
-  var v0 = num('wt-speed') || 10, h0 = num('wt-measured') || 33, hub = num('wt-hub') || h0;
-  var rate = (num('wt-rate') || 18) / 100, cost = num('wt-cost');
+  var D = numOr(num('wt-diam'), 18), kw = num('wt-kw');
+  var v0 = numOr(num('wt-speed'), 10), h0 = numOr(num('wt-measured'), 33), hub = num('wt-hub') || h0;
+  var rate = (numOr(num('wt-rate'), 18)) / 100, cost = num('wt-cost');
   // Wind shear: power law with exponent 1/7 (open terrain).
   var V = v0 * Math.pow(hub / h0, 1 / 7);
   // Rule-of-thumb annual energy output for small wind (Windustry): AEO = 0.01328 D^2 V^3 (ft, mph).

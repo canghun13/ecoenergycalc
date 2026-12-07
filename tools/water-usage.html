@@ -53,7 +53,7 @@
             </div>
             <div class="form-group">
               <label for="wu-shower-min">Average Shower Length (minutes)</label>
-              <input type="number" id="wu-shower-min" value="8" min="1" max="60" />
+              <input type="number" id="wu-shower-min" value="8" min="1" max="60" required />
             </div>
             <div class="form-group">
               <label for="wu-shower-head">Shower Head Type</label>
@@ -74,7 +74,7 @@
             </div>
             <div class="form-group">
               <label for="wu-lawn">Outdoor Watering (hrs/week in season)</label>
-              <input type="number" id="wu-lawn" value="2" min="0" max="20" />
+              <input type="number" id="wu-lawn" value="2" min="0" max="20" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Assumes about 2 gallons per minute over a 26-week watering season, averaged across the whole year. A garden hose left wide open delivers several times that, so if you water by hand at full flow, enter more hours.</small>
             </div>
             <button class="btn-primary" onclick="calcWater()">Calculate Water Usage</button>
@@ -191,14 +191,16 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcWater() {
-  const people = parseFloat(document.getElementById('wu-people').value) || 2;
-  const showerMin = parseFloat(document.getElementById('wu-shower-min').value) || 8;
+  const people = numOr(parseFloat(document.getElementById('wu-people').value), 2);
+  const showerMin = numOr(parseFloat(document.getElementById('wu-shower-min').value), 8);
   const showerGpm = { standard: 2.5, low_flow: 1.8, ultra: 1.5 };
   const showerFlow = showerGpm[document.getElementById('wu-shower-head').value];
   const toiletGpf = { old: 3.5, standard: 1.6, efficient: 1.28, dual: 1.1 };
   const toiletFlow = toiletGpf[document.getElementById('wu-toilet').value];
-  const lawnHrs = parseFloat(document.getElementById('wu-lawn').value) || 2;
+  const lawnHrs = numOr(parseFloat(document.getElementById('wu-lawn').value), 2);
 
   const showerDaily = showerMin * showerFlow * people;
   const toiletDaily = toiletFlow * 5 * people; // 5 flushes/day

@@ -32,12 +32,12 @@
           <p>For urban commuters, switching from a car to public transit can save thousands per year. The calculator below shows your exact savings based on your commute and local costs.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Annual Commute Cost Calculator</h2>
-            <div class="form-group"><label for="pt-miles">One-Way Commute (miles)</label><input type="number" id="pt-miles" value="12" min="1" max="50" step="0.5" /></div>
-            <div class="form-group"><label for="pt-days">Commute Days per Year</label><input type="number" id="pt-days" value="240" min="50" max="365" step="10" /></div>
-            <div class="form-group"><label for="pt-mpg">Car MPG</label><input type="number" id="pt-mpg" value="28" min="15" max="60" step="1" /></div>
-            <div class="form-group"><label for="pt-gas">Gas Price ($/gallon)</label><input type="number" id="pt-gas" value="3.90" min="2" max="8" step="0.10" /></div>
-            <div class="form-group"><label for="pt-parking">Daily Parking Cost ($)</label><input type="number" id="pt-parking" value="15" min="0" max="60" step="1" /></div>
-            <div class="form-group"><label for="pt-pass">Monthly Transit Pass ($)</label><input type="number" id="pt-pass" value="120" min="30" max="300" step="5" /></div>
+            <div class="form-group"><label for="pt-miles">One-Way Commute (miles)</label><input type="number" id="pt-miles" value="12" min="1" max="50" step="0.5" required /></div>
+            <div class="form-group"><label for="pt-days">Commute Days per Year</label><input type="number" id="pt-days" value="240" min="50" max="365" step="10" required /></div>
+            <div class="form-group"><label for="pt-mpg">Car MPG</label><input type="number" id="pt-mpg" value="28" min="15" max="60" step="1" required /></div>
+            <div class="form-group"><label for="pt-gas">Gas Price ($/gallon)</label><input type="number" id="pt-gas" value="3.90" min="2" max="8" step="0.10" required /></div>
+            <div class="form-group"><label for="pt-parking">Daily Parking Cost ($)</label><input type="number" id="pt-parking" value="15" min="0" max="60" step="1" required /></div>
+            <div class="form-group"><label for="pt-pass">Monthly Transit Pass ($)</label><input type="number" id="pt-pass" value="120" min="30" max="300" step="5" required /></div>
             <button class="btn-primary" onclick="calcTransit()">Calculate Savings</button>
             <div class="result-box-tool" id="pt-result">
               <h3>Car vs Transit Annual Cost</h3>
@@ -96,13 +96,15 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcTransit() {
-  const miles=parseFloat(document.getElementById('pt-miles').value)||12;
-  const days=parseFloat(document.getElementById('pt-days').value)||240;
-  const mpg=parseFloat(document.getElementById('pt-mpg').value)||28;
-  const gas=parseFloat(document.getElementById('pt-gas').value)||3.90;
-  const parking=parseFloat(document.getElementById('pt-parking').value)||15;
-  const pass=parseFloat(document.getElementById('pt-pass').value)||120;
+  const miles=numOr(parseFloat(document.getElementById('pt-miles').value), 12);
+  const days=numOr(parseFloat(document.getElementById('pt-days').value), 240);
+  const mpg=numOr(parseFloat(document.getElementById('pt-mpg').value), 28);
+  const gas=numOr(parseFloat(document.getElementById('pt-gas').value), 3.90);
+  const parking=numOr(parseFloat(document.getElementById('pt-parking').value), 15);
+  const pass=numOr(parseFloat(document.getElementById('pt-pass').value), 120);
 
   const totalMiles=miles*2*days;
   const annualFuel=totalMiles/mpg*gas;

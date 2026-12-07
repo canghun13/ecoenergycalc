@@ -80,17 +80,17 @@
             <h3 style="font-size:1rem;margin:20px 0 12px;">Schedule and price</h3>
             <div class="form-group">
               <label for="xl-hours">Hours On per Day</label>
-              <input type="number" id="xl-hours" value="6" min="0" max="24" step="0.5" />
+              <input type="number" id="xl-hours" value="6" min="0" max="24" step="0.5" required />
               <small style="color:var(--text-muted);">Dusk to midnight is about 6–7 hours in December; dusk to dawn is 14 or more.</small>
             </div>
             <div class="form-group">
               <label for="xl-days">Days in the Season</label>
-              <input type="number" id="xl-days" value="40" min="0" max="120" step="1" />
+              <input type="number" id="xl-days" value="40" min="0" max="120" step="1" required />
               <small style="color:var(--text-muted);">Thanksgiving weekend to New Year's Day is about 40 days.</small>
             </div>
             <div class="form-group">
               <label for="xl-elec">Electricity (¢/kWh)</label>
-              <input type="number" id="xl-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="xl-elec" value="18" min="3" max="60" step="0.5" required />
             </div>
             <button class="btn-primary" onclick="calcLights()">Calculate Display Cost</button>
             <div class="result-box-tool" id="xl-result">
@@ -186,6 +186,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcLights() {
   var g = function (id, d) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
   var items = [
@@ -197,9 +199,9 @@ function calcLights() {
     ['Inflatables', g('xl-inf', 2) * g('xl-infw', 100), ''],
     ['Other decorations', g('xl-other', 10), '']
   ];
-  var hours = g('xl-hours', 6) || 6;
-  var days = g('xl-days', 40) || 40;
-  var elec = (g('xl-elec', 18) || 18) / 100;
+  var hours = numOr(g('xl-hours', 6), 6);
+  var days = numOr(g('xl-days', 40), 40);
+  var elec = (numOr(g('xl-elec', 18), 18)) / 100;
   var ledEq = g('xl-minii', 0) * 7.5 + g('xl-c7', 0) * 1 + g('xl-c9', 0) * 1;
   var incW = g('xl-minii', 0) * 40 + g('xl-c7', 0) * 5 + g('xl-c9', 0) * 7;
   var total = 0;

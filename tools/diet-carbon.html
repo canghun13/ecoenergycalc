@@ -157,12 +157,14 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcDietCarbon() {
-  const beef = parseFloat(document.getElementById('dc-beef').value) || 0;
-  const pork = parseFloat(document.getElementById('dc-pork').value) || 0;
-  const chicken = parseFloat(document.getElementById('dc-chicken').value) || 0;
-  const fish = parseFloat(document.getElementById('dc-fish').value) || 0;
-  const dairy = parseFloat(document.getElementById('dc-dairy').value) || 0;
+  const beef = numOr(parseFloat(document.getElementById('dc-beef').value), 0);
+  const pork = numOr(parseFloat(document.getElementById('dc-pork').value), 0);
+  const chicken = numOr(parseFloat(document.getElementById('dc-chicken').value), 0);
+  const fish = numOr(parseFloat(document.getElementById('dc-fish').value), 0);
+  const dairy = numOr(parseFloat(document.getElementById('dc-dairy').value), 0);
 
   // kg CO2e per serving (avg 200g beef, 150g others, 200ml dairy)
   const beefCo2 = beef * 52 * 0.2 * 27; // 27 kg CO2e/kg beef

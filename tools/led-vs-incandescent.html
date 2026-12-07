@@ -59,15 +59,15 @@
             </div>
             <div class="form-group">
               <label for="num-bulbs">Number of Bulbs</label>
-              <input type="number" id="num-bulbs" min="1" max="200" value="20" />
+              <input type="number" id="num-bulbs" min="1" max="200" value="20" required />
             </div>
             <div class="form-group">
               <label for="hours-day">Hours Used Per Day (per bulb)</label>
-              <input type="number" id="hours-day" min="0.1" max="24" step="0.25" value="3" />
+              <input type="number" id="hours-day" min="0.1" max="24" step="0.25" value="3" required />
             </div>
             <div class="form-group">
               <label for="led-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="led-rate" min="5" max="60" step="0.1" value="18" />
+              <input type="number" id="led-rate" min="5" max="60" step="0.1" value="18" required />
             </div>
             <div class="form-group">
               <label for="led-price">LED Price Per Bulb ($)</label>
@@ -160,6 +160,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcLED() {
   var W = {
     inc: {40: 40, 60: 60, 75: 75, 100: 100},
@@ -169,11 +171,11 @@ function calcLED() {
   var LED = {40: 6, 60: 9, 75: 12, 100: 15};
   var NAME = {inc: 'incandescent', hal: 'halogen', cfl: 'CFL'};
   var type = document.getElementById('led-type').value || 'inc';
-  var eq = parseInt(document.getElementById('inc-watts').value, 10) || 60;
-  var n = parseFloat(document.getElementById('num-bulbs').value) || 20;
-  var hours = parseFloat(document.getElementById('hours-day').value) || 3;
+  var eq = numOr(parseInt(document.getElementById('inc-watts').value, 10), 60);
+  var n = numOr(parseFloat(document.getElementById('num-bulbs').value), 20);
+  var hours = numOr(parseFloat(document.getElementById('hours-day').value), 3);
   hours = Math.min(hours, 24);
-  var rate = (parseFloat(document.getElementById('led-rate').value) || 18) / 100;
+  var rate = (numOr(parseFloat(document.getElementById('led-rate').value), 18)) / 100;
   var price = parseFloat(document.getElementById('led-price').value);
   if (isNaN(price) || price < 0) price = 2.5;
 

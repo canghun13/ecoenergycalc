@@ -60,7 +60,7 @@
             </div>
             <div class="form-group">
               <label for="df-elec">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="df-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="df-elec" value="18" min="3" max="60" step="0.5" required />
               <small style="color:var(--text-muted);">Use your winter rate. On a time-of-use plan, use the rate for the hours you heat most.</small>
             </div>
             <div class="form-group">
@@ -75,11 +75,11 @@
             </div>
             <div class="form-group">
               <label for="df-c47">Heating COP at 47°F</label>
-              <input type="number" id="df-c47" value="3.6" min="1.5" max="6" step="0.05" />
+              <input type="number" id="df-c47" value="3.6" min="1.5" max="6" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="df-c17">Heating COP at 17°F</label>
-              <input type="number" id="df-c17" value="2.3" min="1" max="5" step="0.05" />
+              <input type="number" id="df-c17" value="2.3" min="1" max="5" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="df-c5">Heating COP at 5°F (optional)</label>
@@ -87,15 +87,15 @@
             </div>
             <div class="form-group">
               <label for="df-cap47">Heat Pump Capacity at 47°F (BTU/h)</label>
-              <input type="number" id="df-cap47" value="36000" min="6000" max="80000" step="1000" />
+              <input type="number" id="df-cap47" value="36000" min="6000" max="80000" step="1000" required />
             </div>
             <div class="form-group">
               <label for="df-cap17">Heat Pump Capacity at 17°F (BTU/h)</label>
-              <input type="number" id="df-cap17" value="21600" min="3000" max="80000" step="500" />
+              <input type="number" id="df-cap17" value="21600" min="3000" max="80000" step="500" required />
             </div>
             <div class="form-group">
               <label for="df-load">House Heat Loss at Design Temperature (BTU/h)</label>
-              <input type="number" id="df-load" value="40000" min="5000" max="200000" step="1000" />
+              <input type="number" id="df-load" value="40000" min="5000" max="200000" step="1000" required />
               <small style="color:var(--text-muted);">From a Manual J load calculation if you have one. Without one, a furnace that rarely runs flat out is a rough upper bound.</small>
             </div>
             <div class="form-group">
@@ -206,6 +206,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 var DF_PRE = {
   standard: { c47: 3.6, c17: 2.3, c5: '', cap47: 36000, cap17: 21600 },
   variable: { c47: 4.2, c17: 2.8, c5: 2.1, cap47: 36000, cap17: 26000 },
@@ -238,14 +240,14 @@ function calcDualFuel() {
   var F = DF_FUEL[fuel] || DF_FUEL.gas;
   var price = parseFloat(document.getElementById('df-price').value) || F.price;
   var afue = (parseFloat(document.getElementById('df-afue').value) || F.afue) / 100;
-  var elec = (parseFloat(document.getElementById('df-elec').value) || 18) / 100;
-  var c47 = parseFloat(document.getElementById('df-c47').value) || 3.6;
-  var c17 = parseFloat(document.getElementById('df-c17').value) || 2.3;
+  var elec = (numOr(parseFloat(document.getElementById('df-elec').value), 18)) / 100;
+  var c47 = numOr(parseFloat(document.getElementById('df-c47').value), 3.6);
+  var c17 = numOr(parseFloat(document.getElementById('df-c17').value), 2.3);
   var c5 = parseFloat(document.getElementById('df-c5').value);
   if (!(c5 > 0)) c5 = null;
-  var cap47 = parseFloat(document.getElementById('df-cap47').value) || 36000;
-  var cap17 = parseFloat(document.getElementById('df-cap17').value) || 21600;
-  var load = parseFloat(document.getElementById('df-load').value) || 40000;
+  var cap47 = numOr(parseFloat(document.getElementById('df-cap47').value), 36000);
+  var cap17 = numOr(parseFloat(document.getElementById('df-cap17').value), 21600);
+  var load = numOr(parseFloat(document.getElementById('df-load').value), 40000);
   var dT = parseFloat(document.getElementById('df-design').value);
   if (isNaN(dT)) dT = 5;
   dT = Math.min(dT, 55);

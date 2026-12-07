@@ -44,7 +44,7 @@
             <h2>Calculate Your AI Query Water Footprint</h2>
             <div class="form-group">
               <label for="aw-queries">Queries per Day</label>
-              <input type="number" id="aw-queries" placeholder="e.g. 20" min="1" max="1000" step="1" value="20" />
+              <input type="number" id="aw-queries" placeholder="e.g. 20" min="1" max="1000" step="1" value="20" required />
             </div>
             <div class="form-group">
               <label for="aw-type">Measurement Basis</label>
@@ -154,9 +154,11 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcAiWater() {
-  const queries = parseFloat(document.getElementById('aw-queries').value) || 20;
-  const mlPerQuery = parseFloat(document.getElementById('aw-type').value) || 0.32;
+  const queries = numOr(parseFloat(document.getElementById('aw-queries').value), 20);
+  const mlPerQuery = numOr(parseFloat(document.getElementById('aw-type').value), 0.32);
 
   const dailyMl = queries * mlPerQuery;
   const annualMl = dailyMl * 365;

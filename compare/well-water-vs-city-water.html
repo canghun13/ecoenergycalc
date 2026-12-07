@@ -39,10 +39,10 @@
           <p>A private well costs thousands upfront but has no monthly bill; city water costs nothing to connect but bills you forever. Enter your numbers to find your actual breakeven point, not just a generic rule of thumb.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Well vs City Water Breakeven Calculator</h2>
-            <div class="form-group"><label for="ww-drill">Estimated Well Drilling Cost ($)</label><input type="number" id="ww-drill" value="7500" min="2000" max="60000" step="500" /></div>
-            <div class="form-group"><label for="ww-citybill">Current/Expected Monthly City Water Bill ($)</label><input type="number" id="ww-citybill" value="50" min="10" max="300" step="5" /></div>
-            <div class="form-group"><label for="ww-pump">Estimated Well Pump Electricity Cost ($/month)</label><input type="number" id="ww-pump" value="4" min="1" max="30" step="1" /></div>
-            <div class="form-group"><label for="ww-maint">Annual Well Testing & Maintenance ($/year)</label><input type="number" id="ww-maint" value="200" min="0" max="1000" step="25" /></div>
+            <div class="form-group"><label for="ww-drill">Estimated Well Drilling Cost ($)</label><input type="number" id="ww-drill" value="7500" min="2000" max="60000" step="500" required /></div>
+            <div class="form-group"><label for="ww-citybill">Current/Expected Monthly City Water Bill ($)</label><input type="number" id="ww-citybill" value="50" min="10" max="300" step="5" required /></div>
+            <div class="form-group"><label for="ww-pump">Estimated Well Pump Electricity Cost ($/month)</label><input type="number" id="ww-pump" value="4" min="1" max="30" step="1" required /></div>
+            <div class="form-group"><label for="ww-maint">Annual Well Testing & Maintenance ($/year)</label><input type="number" id="ww-maint" value="200" min="0" max="1000" step="25" required /></div>
             <button class="btn-primary" onclick="calcWellWater()">Calculate My Breakeven</button>
             <div class="result-box-tool" id="ww-result">
               <h3>Your Well vs City Water Breakeven</h3>
@@ -131,11 +131,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcWellWater() {
-  const drill = parseFloat(document.getElementById('ww-drill').value) || 7500;
-  const cityBill = parseFloat(document.getElementById('ww-citybill').value) || 50;
-  const pump = parseFloat(document.getElementById('ww-pump').value) || 4;
-  const maint = parseFloat(document.getElementById('ww-maint').value) || 200;
+  const drill = numOr(parseFloat(document.getElementById('ww-drill').value), 7500);
+  const cityBill = numOr(parseFloat(document.getElementById('ww-citybill').value), 50);
+  const pump = numOr(parseFloat(document.getElementById('ww-pump').value), 4);
+  const maint = numOr(parseFloat(document.getElementById('ww-maint').value), 200);
 
   const annualCity = cityBill * 12;
   const annualWell = pump * 12 + maint;

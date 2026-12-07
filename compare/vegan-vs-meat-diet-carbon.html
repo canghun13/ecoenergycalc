@@ -40,11 +40,11 @@
           <p>Diet is one of the largest components of personal carbon footprint. The calculator below estimates your annual food-related CO₂ emissions based on your current eating habits — and shows the impact of dietary changes.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Diet Carbon Footprint Calculator</h2>
-            <div class="form-group"><label for="diet-beef">Beef servings per week (3oz serving)</label><input type="number" id="diet-beef" value="3" min="0" max="21" step="0.5" /></div>
-            <div class="form-group"><label for="diet-pork">Pork servings per week</label><input type="number" id="diet-pork" value="2" min="0" max="14" step="0.5" /></div>
-            <div class="form-group"><label for="diet-chicken">Chicken/poultry servings per week</label><input type="number" id="diet-chicken" value="4" min="0" max="21" step="0.5" /></div>
-            <div class="form-group"><label for="diet-fish">Fish/seafood servings per week</label><input type="number" id="diet-fish" value="2" min="0" max="14" step="0.5" /></div>
-            <div class="form-group"><label for="diet-dairy">Dairy servings per day (milk/yogurt/cheese)</label><input type="number" id="diet-dairy" value="2" min="0" max="10" step="0.5" /></div>
+            <div class="form-group"><label for="diet-beef">Beef servings per week (3oz serving)</label><input type="number" id="diet-beef" value="3" min="0" max="21" step="0.5" required /></div>
+            <div class="form-group"><label for="diet-pork">Pork servings per week</label><input type="number" id="diet-pork" value="2" min="0" max="14" step="0.5" required /></div>
+            <div class="form-group"><label for="diet-chicken">Chicken/poultry servings per week</label><input type="number" id="diet-chicken" value="4" min="0" max="21" step="0.5" required /></div>
+            <div class="form-group"><label for="diet-fish">Fish/seafood servings per week</label><input type="number" id="diet-fish" value="2" min="0" max="14" step="0.5" required /></div>
+            <div class="form-group"><label for="diet-dairy">Dairy servings per day (milk/yogurt/cheese)</label><input type="number" id="diet-dairy" value="2" min="0" max="10" step="0.5" required /></div>
             <button class="btn-primary" onclick="calcDietCarbon()">Calculate Diet Carbon</button>
             <div class="result-box-tool" id="diet-result">
               <h3>Annual Diet Carbon Footprint</h3>
@@ -116,12 +116,14 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcDietCarbon() {
-  const beef=parseFloat(document.getElementById('diet-beef').value)||0;
-  const pork=parseFloat(document.getElementById('diet-pork').value)||0;
-  const chicken=parseFloat(document.getElementById('diet-chicken').value)||0;
-  const fish=parseFloat(document.getElementById('diet-fish').value)||0;
-  const dairy=parseFloat(document.getElementById('diet-dairy').value)||0;
+  const beef=numOr(parseFloat(document.getElementById('diet-beef').value), 0);
+  const pork=numOr(parseFloat(document.getElementById('diet-pork').value), 0);
+  const chicken=numOr(parseFloat(document.getElementById('diet-chicken').value), 0);
+  const fish=numOr(parseFloat(document.getElementById('diet-fish').value), 0);
+  const dairy=numOr(parseFloat(document.getElementById('diet-dairy').value), 0);
 
   const servingGrams=85; const dairyGrams=245;
   const beefCo2=beef*52*(servingGrams/1000)*27;

@@ -40,7 +40,7 @@
           <div class="calc-box">
             <div class="form-group">
               <label for="spc-kwh">Monthly Electricity Use (kWh)</label>
-              <input type="number" id="spc-kwh" value="900" min="200" max="3000" step="50" />
+              <input type="number" id="spc-kwh" value="900" min="200" max="3000" step="50" required />
               <small style="color:var(--text-muted);">Find on your electric bill. U.S. average: 899 kWh/month.</small>
             </div>
             <div class="form-group">
@@ -59,7 +59,7 @@
             </div>
             <div class="form-group" id="spc-custom-group" style="display:none;">
               <label for="spc-custom-sun">Custom Peak Sun Hours</label>
-              <input type="number" id="spc-custom-sun" value="4.4" min="2" max="8" step="0.1" />
+              <input type="number" id="spc-custom-sun" value="4.4" min="2" max="8" step="0.1" required />
             </div>
             <div class="form-group">
               <label for="spc-watts">Panel Wattage</label>
@@ -80,11 +80,11 @@
             </div>
             <div class="form-group">
               <label for="spc-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="spc-rate" value="18" min="5" max="50" step="0.5" />
+              <input type="number" id="spc-rate" value="18" min="5" max="50" step="0.5" required />
             </div>
             <div class="form-group">
               <label for="spc-cpw">Installed Cost ($ per watt)</label>
-              <input type="number" id="spc-cpw" value="3.00" min="1.5" max="5" step="0.05" />
+              <input type="number" id="spc-cpw" value="3.00" min="1.5" max="5" step="0.05" required />
               <small style="color:var(--text-muted);">Typical quotes run $2.50–$3.50/W. Use the number on your bid if you have one.</small>
             </div>
             <div class="form-group">
@@ -94,7 +94,7 @@
             </div>
             <div class="form-group">
               <label for="spc-self">Self-Consumption Share (%)</label>
-              <input type="number" id="spc-self" value="35" min="10" max="95" step="5" />
+              <input type="number" id="spc-self" value="35" min="10" max="95" step="5" required />
               <small style="color:var(--text-muted);">Share of production your home uses the moment it's made. No battery: 30–50%. Smaller arrays, daytime AC, work-from-home or a battery push it higher.</small>
             </div>
             <button class="btn-primary" onclick="calcSolarPanelCount()">Calculate Panels Needed</button>
@@ -209,23 +209,25 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 document.getElementById('spc-sun').addEventListener('change', function() {
   var custom = document.getElementById('spc-custom-group');
   custom.style.display = this.value === '0' ? 'block' : 'none';
 });
 
 function calcSolarPanelCount() {
-  var monthlyKwh = parseFloat(document.getElementById('spc-kwh').value) || 900;
+  var monthlyKwh = numOr(parseFloat(document.getElementById('spc-kwh').value), 900);
   var sunSel = document.getElementById('spc-sun').value;
-  var sun = sunSel === '0' ? (parseFloat(document.getElementById('spc-custom-sun').value) || 4.4) : parseFloat(sunSel);
-  var panelW = parseFloat(document.getElementById('spc-watts').value) || 400;
-  var coverage = (parseFloat(document.getElementById('spc-coverage').value) || 100) / 100;
-  var rate = (parseFloat(document.getElementById('spc-rate').value) || 18) / 100;
-  var cpw = parseFloat(document.getElementById('spc-cpw').value) || 3.0;
+  var sun = sunSel === '0' ? (numOr(parseFloat(document.getElementById('spc-custom-sun').value), 4.4)) : parseFloat(sunSel);
+  var panelW = numOr(parseFloat(document.getElementById('spc-watts').value), 400);
+  var coverage = (numOr(parseFloat(document.getElementById('spc-coverage').value), 100)) / 100;
+  var rate = (numOr(parseFloat(document.getElementById('spc-rate').value), 18)) / 100;
+  var cpw = numOr(parseFloat(document.getElementById('spc-cpw').value), 3.0);
   var exp = parseFloat(document.getElementById('spc-export').value);
   if (isNaN(exp) || exp < 0) exp = 4.5;
   exp = exp / 100;
-  var selfPct = parseFloat(document.getElementById('spc-self').value) || 35;
+  var selfPct = numOr(parseFloat(document.getElementById('spc-self').value), 35);
   selfPct = Math.min(Math.max(selfPct, 0), 100) / 100;
 
   var perKw = sun * 365 * 0.80;

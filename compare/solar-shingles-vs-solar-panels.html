@@ -33,11 +33,11 @@
 
           <div class="calc-box" style="margin:32px 0;">
             <h2>Solar Shingles vs Panels Cost Calculator</h2>
-            <div class="form-group"><label for="ss-size">System Size (kW)</label><input type="number" id="ss-size" value="8" min="2" max="20" step="0.5" /></div>
-            <div class="form-group"><label for="ss-panel-cost">Traditional Panel Cost ($/watt)</label><input type="number" id="ss-panel-cost" value="3.00" min="2.00" max="5.00" step="0.10" /></div>
-            <div class="form-group"><label for="ss-shingle-cost">Solar Shingle Cost ($/watt)</label><input type="number" id="ss-shingle-cost" value="4.75" min="3.50" max="7.00" step="0.10" /></div>
-            <div class="form-group"><label for="ss-elec-rate">Electricity Rate (¢/kWh)</label><input type="number" id="ss-elec-rate" value="18" min="8" max="40" step="0.5" /></div>
-            <div class="form-group"><label for="ss-sun-hours">Peak Sun Hours/Day (avg)</label><input type="number" id="ss-sun-hours" value="4.5" min="2.5" max="7" step="0.1" /></div>
+            <div class="form-group"><label for="ss-size">System Size (kW)</label><input type="number" id="ss-size" value="8" min="2" max="20" step="0.5" required /></div>
+            <div class="form-group"><label for="ss-panel-cost">Traditional Panel Cost ($/watt)</label><input type="number" id="ss-panel-cost" value="3.00" min="2.00" max="5.00" step="0.10" required /></div>
+            <div class="form-group"><label for="ss-shingle-cost">Solar Shingle Cost ($/watt)</label><input type="number" id="ss-shingle-cost" value="4.75" min="3.50" max="7.00" step="0.10" required /></div>
+            <div class="form-group"><label for="ss-elec-rate">Electricity Rate (¢/kWh)</label><input type="number" id="ss-elec-rate" value="18" min="8" max="40" step="0.5" required /></div>
+            <div class="form-group"><label for="ss-sun-hours">Peak Sun Hours/Day (avg)</label><input type="number" id="ss-sun-hours" value="4.5" min="2.5" max="7" step="0.1" required /></div>
             <button class="btn-primary" onclick="calcShingle()">Compare Cost & Payback</button>
             <div class="result-box-tool" id="ss-result">
               <h3>System Cost & Payback</h3>
@@ -100,12 +100,14 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcShingle() {
-  const size = parseFloat(document.getElementById('ss-size').value) || 8;
-  const panelCost = parseFloat(document.getElementById('ss-panel-cost').value) || 3.00;
-  const shingleCost = parseFloat(document.getElementById('ss-shingle-cost').value) || 4.75;
-  const rate = parseFloat(document.getElementById('ss-elec-rate').value) / 100 || 0.18;
-  const sunHours = parseFloat(document.getElementById('ss-sun-hours').value) || 4.5;
+  const size = numOr(parseFloat(document.getElementById('ss-size').value), 8);
+  const panelCost = numOr(parseFloat(document.getElementById('ss-panel-cost').value), 3.00);
+  const shingleCost = numOr(parseFloat(document.getElementById('ss-shingle-cost').value), 4.75);
+  const rate = numOr(parseFloat(document.getElementById('ss-elec-rate').value) / 100, 0.18);
+  const sunHours = numOr(parseFloat(document.getElementById('ss-sun-hours').value), 4.5);
 
   const watts = size * 1000;
   const panelTotal = watts * panelCost;

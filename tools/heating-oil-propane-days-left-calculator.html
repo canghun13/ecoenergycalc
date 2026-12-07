@@ -100,7 +100,7 @@
             </div>
             <div class="form-group">
               <label for="dl-people">People in the Household</label>
-              <input type="number" id="dl-people" value="3" min="1" max="10" />
+              <input type="number" id="dl-people" value="3" min="1" max="10" required />
             </div>
             <div class="form-group">
               <label for="dl-city">Nearest City</label>
@@ -135,7 +135,7 @@
             </div>
             <div class="form-group" id="dl-hdd-group" style="display:none;">
               <label for="dl-hdd">Heating Degree Days per Year (base 65°F)</label>
-              <input type="number" id="dl-hdd" value="5500" min="200" max="12000" step="10" />
+              <input type="number" id="dl-hdd" value="5500" min="200" max="12000" step="10" required />
             </div>
             <div class="form-group">
               <label for="dl-temp">Average Outdoor Temperature Expected (°F)</label>
@@ -149,7 +149,7 @@
                 <option value="0.375">3/8 (cold snap or long delivery waits)</option>
                 <option value="0.125">1/8</option>
               </select>
-              <input type="number" id="dl-reorder-pct" value="30" min="5" max="60" step="1" style="display:none;" />
+              <input type="number" id="dl-reorder-pct" value="30" min="5" max="60" step="1" style="display:none;" required />
             </div>
             <button class="btn-primary" onclick="calcDaysLeft()">How Long Will It Last?</button>
             <div class="result-box-tool" id="dl-result">
@@ -250,6 +250,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // NOAA 1981-2010 normal heating degree days (base 65F); design temps unused here.
 var CITY = {
   boston: { hdd: 5681, design: 8 },
@@ -323,14 +325,14 @@ function calcDaysLeft() {
   var oil = document.getElementById('dl-fuel').value === 'oil';
   var btu = oil ? OIL_BTU : PROP_BTU;
   var t = TANKS[document.getElementById('dl-tank').value] || (oil ? TANKS.ob275v : TANKS.pr500);
-  var fracNow = oil ? (num('dl-gauge') || 0.5) : Math.min(0.85, (num('dl-pct') === null ? 50 : num('dl-pct')) / 100);
-  var fracRe = oil ? (num('dl-reorder') || 0.25) : (num('dl-reorder-pct') || 30) / 100;
+  var fracNow = oil ? (numOr(num('dl-gauge'), 0.5)) : Math.min(0.85, (num('dl-pct') === null ? 50 : num('dl-pct')) / 100);
+  var fracRe = oil ? (numOr(num('dl-reorder'), 0.25)) : (numOr(num('dl-reorder-pct'), 30)) / 100;
   var galNow = num('dl-gallons') !== null ? num('dl-gallons') : gallonsAtFraction(t, fracNow);
   var galRe = Math.min(galNow, gallonsAtFraction(t, fracRe));
 
   var city = document.getElementById('dl-city').value;
-  var hdd = (city === 'custom' || !CITY[city]) ? (num('dl-hdd') || 5500) : CITY[city].hdd;
-  var people = num('dl-people') || 3;
+  var hdd = (city === 'custom' || !CITY[city]) ? (numOr(num('dl-hdd'), 5500)) : CITY[city].hdd;
+  var people = numOr(num('dl-people'), 3);
   // Hot water: ~25 gal/person/day x 500 BTU/gal, made at 67% (the site-wide water-heating assumption).
   var dhwDay = document.getElementById('dl-dhw').value === 'yes' ? people * 25 * 500 / 0.67 / btu : 0;
   var k = num('dl-k'), perDD, annual = num('dl-annual') || (oil ? 800 : 1000);
@@ -342,7 +344,7 @@ function calcDaysLeft() {
   var fmtD = function (d) { return !isFinite(d) ? '—' : d <= 0 ? 'now' : d < 1 ? 'under 1' : Math.round(d).toLocaleString(); };
   var dRe = days(galNow - galRe, temp), dEmpty = days(galNow, temp);
   var when = new Date(); when.setDate(when.getDate() + Math.floor(dRe));
-  var whenTxt = isFinite(dRe) ? when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—';
+  var whenTxt = isFinite(dRe) ? when.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—';
 
   document.getElementById('dl-headline').textContent = galNow <= galRe
     ? 'Order now — you\'re at or below your reorder level'

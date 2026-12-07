@@ -42,7 +42,7 @@
             <h2>Your Baseboard vs Your Heat Load</h2>
             <div class="form-group">
               <label for="bb-load">Design Heat Load (BTU/hr)</label>
-              <input type="number" id="bb-load" value="30000" min="1000" max="300000" step="500" />
+              <input type="number" id="bb-load" value="30000" min="1000" max="300000" step="500" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Don't know it? Our <a href="/tools/heat-pump-size-from-fuel-bills.html">fuel-bill heat load calculator</a> works it out from last winter's oil, propane or gas use. Avoid using your boiler's rating — it's usually far larger than the house needs.</small>
             </div>
             <div class="form-group">
@@ -83,17 +83,17 @@
             </div>
             <div class="form-group">
               <label for="bb-feet">Total Length of Finned Baseboard Element (feet)</label>
-              <input type="number" id="bb-feet" value="80" min="1" max="1000" step="1" />
+              <input type="number" id="bb-feet" value="80" min="1" max="1000" step="1" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Add up every room. Measure the finned element itself (lift the cover) — it's usually a few inches to a foot shorter than the enclosure.</small>
             </div>
             <div class="form-group">
               <label for="bb-rating">Baseboard Rating at 180°F Average Water (BTU/hr per foot)</label>
-              <input type="number" id="bb-rating" value="550" min="200" max="1200" step="10" />
+              <input type="number" id="bb-rating" value="550" min="200" max="1200" step="10" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Typical residential fin-tube: roughly 500–600. The brand and model are usually printed inside the cover; the manufacturer's table gives the exact figure.</small>
             </div>
             <div class="form-group">
               <label for="bb-supply">Highest Water Temperature the Heat Pump Will Supply (°F)</label>
-              <input type="number" id="bb-supply" value="130" min="90" max="160" step="1" />
+              <input type="number" id="bb-supply" value="130" min="90" max="160" step="1" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">Most air-to-water heat pumps run efficiently at or below about 120°F and top out around 130–140°F. Check the model's spec sheet.</small>
             </div>
             <button class="btn-primary" onclick="calcBaseboard()">Check My Baseboard</button>
@@ -196,6 +196,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // ASHRAE 99.6% heating design dry-bulb (F); hdd unused here but kept identical to the sizing tool.
 var CITY = {
   boston: { hdd: 5681, design: 8 },
@@ -229,13 +231,13 @@ function bbCityToggle() {
 }
 function calcBaseboard() {
   var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
-  var load = num('bb-load') || 30000;
+  var load = numOr(num('bb-load'), 30000);
   var city = document.getElementById('bb-city').value;
   var design = (city === 'custom' || !CITY[city]) ? num('bb-design') : CITY[city].design;
   if (design === null) design = 5;
-  var feet = num('bb-feet') || 80;
-  var r180 = num('bb-rating') || 550;
-  var supplyMax = num('bb-supply') || 130;
+  var feet = numOr(num('bb-feet'), 80);
+  var r180 = numOr(num('bb-rating'), 550);
+  var supplyMax = numOr(num('bb-supply'), 130);
 
   var AIR = 65, N = 1.35, DROP = 20;          // entering air F, emitter exponent, loop temperature drop F
   var rated = feet * r180;                     // BTU/hr at 180F average water

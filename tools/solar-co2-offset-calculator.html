@@ -42,7 +42,7 @@
             <h2>Calculate Your Solar Carbon Offset</h2>
             <div class="form-group">
               <label for="sys-kw">Solar System Size (kW)</label>
-              <input type="number" id="sys-kw" placeholder="e.g. 6" min="1" step="0.5" value="6" />
+              <input type="number" id="sys-kw" placeholder="e.g. 6" min="1" step="0.5" value="6" required />
             </div>
             <div class="form-group">
               <label for="sun-zone">Sun Region</label>
@@ -171,8 +171,10 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcOffset() {
-  const sysKw = parseFloat(document.getElementById('sys-kw').value) || 6;
+  const sysKw = numOr(parseFloat(document.getElementById('sys-kw').value), 6);
   const sun = document.getElementById('sun-zone').value;
   const emFactor = parseFloat(document.getElementById('grid-region').value);
 

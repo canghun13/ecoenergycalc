@@ -33,7 +33,7 @@
             <h2>Calculate Solar Savings</h2>
             <div class="form-group">
               <label for="sol-monthly-bill">Current Monthly Electric Bill ($)</label>
-              <input type="number" id="sol-monthly-bill" placeholder="e.g. 150" min="0" />
+              <input type="number" id="sol-monthly-bill" placeholder="e.g. 150" min="0" required />
             </div>
             <div class="form-group">
               <label for="sol-state">State / Sun Region</label>
@@ -55,11 +55,11 @@
             </div>
             <div class="form-group" id="custom-kw-group" style="display:none;">
               <label for="sol-custom-kw">Custom System Size (kW)</label>
-              <input type="number" id="sol-custom-kw" placeholder="e.g. 7" min="1" />
+              <input type="number" id="sol-custom-kw" placeholder="e.g. 7" min="1" required />
             </div>
             <div class="form-group">
               <label for="sol-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="sol-rate" value="18" min="0" step="0.1" />
+              <input type="number" id="sol-rate" value="18" min="0" step="0.1" required />
             </div>
             <button class="btn-primary" onclick="calcSolar()">Calculate Savings</button>
             <div class="result-box-tool" id="sol-result">
@@ -143,17 +143,25 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 document.getElementById('sol-system-kw').addEventListener('change', function() {
   document.getElementById('custom-kw-group').style.display = this.value === 'custom' ? 'block' : 'none';
+  // The previous result was for a different system size; clear it until the user recalculates.
+  document.getElementById('sol-result').classList.remove('visible');
 });
 function calcSolar() {
-  const bill = parseFloat(document.getElementById('sol-monthly-bill').value) || 150;
+  const bill = numOr(parseFloat(document.getElementById('sol-monthly-bill').value), 150);
   const sun = document.getElementById('sol-state').value;
   const sysKwSel = document.getElementById('sol-system-kw').value;
   const sysKw = sysKwSel === 'custom'
-    ? (parseFloat(document.getElementById('sol-custom-kw').value) || 6)
+    ? parseFloat(document.getElementById('sol-custom-kw').value)
     : parseFloat(sysKwSel);
-  const rate = parseFloat(document.getElementById('sol-rate').value) || 18;
+  const rate = numOr(parseFloat(document.getElementById('sol-rate').value), 18);
+  if (isNaN(sysKw) || sysKw <= 0) {
+    document.getElementById('sol-result').classList.remove('visible');
+    return;
+  }
 
   const peakHours = { high: 5.5, medium: 4.5, low: 3.5 };
   const annualKwh = sysKw * peakHours[sun] * 365 * 0.8; // 80% system efficiency

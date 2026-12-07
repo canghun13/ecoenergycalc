@@ -51,23 +51,23 @@
             </div>
             <div class="form-group" id="dh-custom-group" style="display:none;">
               <label for="dh-custom-watts">Custom Wattage (W)</label>
-              <input type="number" id="dh-custom-watts" placeholder="e.g. 450" min="0" />
+              <input type="number" id="dh-custom-watts" placeholder="e.g. 450" min="0" required />
             </div>
             <div class="form-group">
               <label for="dh-hours">Hours Used Per Day</label>
-              <input type="number" id="dh-hours" placeholder="e.g. 8" min="0" max="24" value="8" />
+              <input type="number" id="dh-hours" placeholder="e.g. 8" min="0" max="24" value="8" required />
             </div>
             <div class="form-group">
               <label for="dh-duty">Duty Cycle (% of time compressor actually runs)</label>
-              <input type="number" id="dh-duty" placeholder="e.g. 65" min="1" max="100" value="65" />
+              <input type="number" id="dh-duty" placeholder="e.g. 65" min="1" max="100" value="65" required />
             </div>
             <div class="form-group">
               <label for="dh-days">Days Per Month</label>
-              <input type="number" id="dh-days" placeholder="e.g. 30" min="0" max="31" value="30" />
+              <input type="number" id="dh-days" placeholder="e.g. 30" min="0" max="31" value="30" required />
             </div>
             <div class="form-group">
               <label for="dh-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="dh-rate" value="18" min="0" step="0.1" />
+              <input type="number" id="dh-rate" value="18" min="0" step="0.1" required />
             </div>
             <button class="btn-primary" onclick="calcDehumidifier()">Calculate Cost</button>
             <div class="result-box-tool" id="dh-result">
@@ -165,6 +165,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 document.getElementById('dh-size').addEventListener('change', function() {
   document.getElementById('dh-custom-group').style.display = this.value === 'custom' ? 'block' : 'none';
 });
@@ -172,12 +174,12 @@ document.getElementById('dh-size').addEventListener('change', function() {
 function calcDehumidifier() {
   const sizeSel = document.getElementById('dh-size').value;
   const watts = sizeSel === 'custom'
-    ? (parseFloat(document.getElementById('dh-custom-watts').value) || 500)
+    ? (numOr(parseFloat(document.getElementById('dh-custom-watts').value), 500))
     : parseFloat(sizeSel);
-  const hours = parseFloat(document.getElementById('dh-hours').value) || 8;
-  const duty = (parseFloat(document.getElementById('dh-duty').value) || 65) / 100;
-  const days = parseFloat(document.getElementById('dh-days').value) || 30;
-  const rate = parseFloat(document.getElementById('dh-rate').value) || 18;
+  const hours = numOr(parseFloat(document.getElementById('dh-hours').value), 8);
+  const duty = (numOr(parseFloat(document.getElementById('dh-duty').value), 65)) / 100;
+  const days = numOr(parseFloat(document.getElementById('dh-days').value), 30);
+  const rate = numOr(parseFloat(document.getElementById('dh-rate').value), 18);
 
   const effectiveKw = (watts / 1000) * duty;
   const costPerHour = effectiveKw * (rate / 100);

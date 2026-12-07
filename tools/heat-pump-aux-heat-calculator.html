@@ -202,10 +202,12 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcAuxHeat() {
   var g = function (id, d) { var v = parseFloat(document.getElementById(id).value); return (isNaN(v) || v <= 0) ? d : v; };
   var gz = function (id, d) { var v = parseFloat(document.getElementById(id).value); return (isNaN(v) || v < 0) ? d : v; };
-  var strips = parseFloat(document.getElementById('ax-strips').value) || 10;
+  var strips = numOr(parseFloat(document.getElementById('ax-strips').value), 10);
   var hpKw = g('ax-hp', 4);
   var auxH = gz('ax-auxhours', 60);
   var hpH = gz('ax-hphours', 280);

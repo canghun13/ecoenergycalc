@@ -82,3 +82,66 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+
+// Calculator input validation: blocks a calculation when a field is blank,
+// not a number, or outside its min/max range, instead of silently using a default.
+(function () {
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function clearError(input) {
+    var msg = input.parentNode && input.parentNode.querySelector('.field-error[data-for="' + input.id + '"]');
+    if (msg) msg.parentNode.removeChild(msg);
+    input.removeAttribute('aria-invalid');
+    input.style.borderColor = '';
+  }
+  function showError(input, text) {
+    clearError(input);
+    var p = document.createElement('p');
+    p.className = 'field-error';
+    p.setAttribute('data-for', input.id);
+    p.setAttribute('role', 'alert');
+    p.style.cssText = 'color:#f87171;font-size:0.85rem;margin:4px 0 0;';
+    p.textContent = text;
+    input.setAttribute('aria-invalid', 'true');
+    input.style.borderColor = '#f87171';
+    var after = input.nextElementSibling && input.nextElementSibling.tagName === 'SMALL' ? input.nextElementSibling : input;
+    after.parentNode.insertBefore(p, after.nextSibling);
+  }
+  function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function check(input) {
+    var raw = String(input.value).trim();
+    var needed = input.required || input.defaultValue !== '';
+    if (raw === '') {
+      if (input.validity && input.validity.badInput) return 'Enter a number.';
+      return needed ? 'Enter a value.' : null;
+    }
+    var n = Number(raw);
+    if (!isFinite(n)) return 'Enter a number.';
+    var min = input.min === '' ? null : Number(input.min);
+    var max = input.max === '' ? null : Number(input.max);
+    if (min === null && n < 0) return 'Enter a value of 0 or more.';
+    if (min !== null && max !== null && (n < min || n > max)) return 'Enter a value from ' + fmt(min) + ' to ' + fmt(max) + '.';
+    if (min !== null && n < min) return 'Enter a value of ' + fmt(min) + ' or more.';
+    if (max !== null && n > max) return 'Enter a value of ' + fmt(max) + ' or less.';
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.calc-box .btn-primary');
+    if (!btn) return;
+    var box = btn.closest('.calc-box');
+    var first = null;
+    box.querySelectorAll('input[type="number"]').forEach(function (input) {
+      if (!visible(input)) { clearError(input); return; }
+      var err = check(input);
+      if (err) { showError(input, err); if (!first) first = input; } else clearError(input);
+    });
+    if (first) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      box.querySelectorAll('.result-box-tool.visible').forEach(function (r) { r.classList.remove('visible'); });
+      first.focus();
+    }
+  }, true);
+  document.addEventListener('input', function (e) {
+    if (e.target.matches && e.target.matches('.calc-box input[type="number"]')) clearError(e.target);
+  });
+})();

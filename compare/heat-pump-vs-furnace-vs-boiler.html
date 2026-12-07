@@ -32,10 +32,10 @@
           <p>Your cheapest heating option depends on your local electricity and gas rates, climate, and home size. Enter your details to compare all three systems with your actual numbers.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Annual Heating Cost Comparison</h2>
-            <div class="form-group"><label for="hp-sqft">Home Size (sq ft)</label><input type="number" id="hp-sqft" value="2000" min="500" max="6000" step="100" /></div>
-            <div class="form-group"><label for="hp-hdd">Heating Degree Days (HDD) per Year <span style="font-weight:400;font-size:.9em">— Chicago: 6,500 | Atlanta: 3,000 | Miami: 200</span></label><input type="number" id="hp-hdd" value="5000" min="200" max="10000" step="100" /></div>
-            <div class="form-group"><label for="hp-elec">Electricity Rate (¢/kWh)</label><input type="number" id="hp-elec" value="18" min="5" max="50" step="0.5" /></div>
-            <div class="form-group"><label for="hp-gas">Natural Gas Rate ($/therm)</label><input type="number" id="hp-gas" value="1.70" min="0.50" max="4" step="0.05" /></div>
+            <div class="form-group"><label for="hp-sqft">Home Size (sq ft)</label><input type="number" id="hp-sqft" value="2000" min="500" max="6000" step="100" required /></div>
+            <div class="form-group"><label for="hp-hdd">Heating Degree Days (HDD) per Year <span style="font-weight:400;font-size:.9em">— Chicago: 6,500 | Atlanta: 3,000 | Miami: 200</span></label><input type="number" id="hp-hdd" value="5000" min="200" max="10000" step="100" required /></div>
+            <div class="form-group"><label for="hp-elec">Electricity Rate (¢/kWh)</label><input type="number" id="hp-elec" value="18" min="5" max="50" step="0.5" required /></div>
+            <div class="form-group"><label for="hp-gas">Natural Gas Rate ($/therm)</label><input type="number" id="hp-gas" value="1.70" min="0.50" max="4" step="0.05" required /></div>
             <button class="btn-primary" onclick="calcHeating()">Compare Heating Systems</button>
             <div class="result-box-tool" id="hp-result">
               <h3>Annual Heating Cost</h3>
@@ -106,11 +106,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcHeating() {
-  const sqft=parseFloat(document.getElementById('hp-sqft').value)||2000;
-  const hdd=parseFloat(document.getElementById('hp-hdd').value)||5000;
-  const elec=parseFloat(document.getElementById('hp-elec').value)/100||0.18;
-  const gas=parseFloat(document.getElementById('hp-gas').value)||1.70;
+  const sqft=numOr(parseFloat(document.getElementById('hp-sqft').value), 2000);
+  const hdd=numOr(parseFloat(document.getElementById('hp-hdd').value), 5000);
+  const elec=numOr(parseFloat(document.getElementById('hp-elec').value) / 100, 0.18);
+  const gas=numOr(parseFloat(document.getElementById('hp-gas').value), 1.70);
 
   // Estimated annual BTU load
   // Whole-house heat loss coefficient of ~0.15 BTU/hr per sq ft per degree F.

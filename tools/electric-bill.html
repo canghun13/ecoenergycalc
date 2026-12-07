@@ -40,11 +40,11 @@
             <h2>Calculate Your Electric Bill</h2>
             <div class="form-group">
               <label for="monthly-kwh">Monthly Usage (kWh)</label>
-              <input type="number" id="monthly-kwh" placeholder="e.g. 886" min="0" value="886" />
+              <input type="number" id="monthly-kwh" placeholder="e.g. 886" min="0" value="886" required />
             </div>
             <div class="form-group">
               <label for="eb-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="eb-rate" placeholder="e.g. 18" min="0" step="0.1" value="18" />
+              <input type="number" id="eb-rate" placeholder="e.g. 18" min="0" step="0.1" value="18" required />
             </div>
             <div class="form-group">
               <label for="fixed-charge">Monthly Fixed/Base Charge ($)</label>
@@ -147,9 +147,11 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcElectricBill() {
-  const kwh = parseFloat(document.getElementById('monthly-kwh').value) || 886;
-  const rate = parseFloat(document.getElementById('eb-rate').value) || 18;
+  const kwh = numOr(parseFloat(document.getElementById('monthly-kwh').value), 886);
+  const rate = numOr(parseFloat(document.getElementById('eb-rate').value), 18);
   const fixedIn = parseFloat(document.getElementById('fixed-charge').value);
   const fixed = isNaN(fixedIn) || fixedIn < 0 ? 10 : fixedIn;
   const taxIn = parseFloat(document.getElementById('taxes-pct').value);
@@ -171,7 +173,7 @@ function calcElectricBill() {
     '<tr><td>Taxes & fees (' + taxPct + '%)</td><td>' + fmt(taxes) + '</td></tr>' +
     '<tr style="font-weight:700;"><td>Total monthly bill</td><td>' + fmt(total) + '</td></tr>' +
     '<tr><td>Annual estimate</td><td>$' + Math.round(total * 12).toLocaleString() + '</td></tr>' +
-    '<tr><td>All-in cost per kWh</td><td>' + allIn.toFixed(1) + '¢</td></tr>' +
+    '<tr><td>All-in cost per kWh</td><td>' + (kwh > 0 ? allIn.toFixed(1) + '¢' : '—') + '</td></tr>' +
     '<tr style="font-weight:700;"><td>Value of each kWh saved</td><td>' + marginal.toFixed(1) + '¢</td></tr>' +
     '<tr><td>Saving 100 kWh/month</td><td>' + fmt(marginal) + '/mo</td></tr>';
 

@@ -81,11 +81,11 @@
             </div>
             <div class="form-group">
               <label for="gr-target">Temperature You Want Inside (°F)</label>
-              <input type="number" id="gr-target" value="60" min="35" max="75" step="1" />
+              <input type="number" id="gr-target" value="60" min="35" max="75" step="1" required />
             </div>
             <div class="form-group" id="gr-hours-group">
               <label for="gr-hours">Hours of Use Per Week</label>
-              <input type="number" id="gr-hours" value="8" min="1" max="100" step="1" />
+              <input type="number" id="gr-hours" value="8" min="1" max="100" step="1" required />
             </div>
             <div class="form-group">
               <label for="gr-out">Average Outdoor Temperature (°F)</label>
@@ -99,15 +99,15 @@
             </div>
             <div class="form-group">
               <label for="gr-prop">Propane ($/gallon)</label>
-              <input type="number" id="gr-prop" value="2.50" min="0.5" max="8" step="0.05" />
+              <input type="number" id="gr-prop" value="2.50" min="0.5" max="8" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="gr-gas">Natural Gas ($/therm)</label>
-              <input type="number" id="gr-gas" value="1.70" min="0.3" max="6" step="0.05" />
+              <input type="number" id="gr-gas" value="1.70" min="0.3" max="6" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="gr-elec">Electricity (¢/kWh)</label>
-              <input type="number" id="gr-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="gr-elec" value="18" min="3" max="60" step="0.5" required />
             </div>
             <button class="btn-primary" onclick="calcGarage()">Size &amp; Price My Garage Heat</button>
             <div class="result-box-tool" id="gr-result">
@@ -202,6 +202,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 var GR_SIZE = { '1': [12, 22, 63], '2': [24, 24, 112], '3': [36, 24, 175] };   // width, depth, door sq ft
 var GR_INS = { none: [4, 1.5, 2.5, 1.5], walls: [11, 1.5, 2.5, 1.2], full: [11, 6, 30, 0.75] }; // wall R, door R, ceiling R, ACH
 function grMode() {
@@ -209,19 +211,19 @@ function grMode() {
 }
 function calcGarage() {
   var S = GR_SIZE[document.getElementById('gr-size').value] || GR_SIZE['2'];
-  var h = parseFloat(document.getElementById('gr-height').value) || 9;
+  var h = numOr(parseFloat(document.getElementById('gr-height').value), 9);
   var att = document.getElementById('gr-type').value !== 'detached';
   var I = GR_INS[document.getElementById('gr-ins').value] || GR_INS.none;
   var mode = document.getElementById('gr-mode').value || 'use';
-  var target = parseFloat(document.getElementById('gr-target').value) || 60;
-  var hours = parseFloat(document.getElementById('gr-hours').value) || 8;
+  var target = numOr(parseFloat(document.getElementById('gr-target').value), 60);
+  var hours = numOr(parseFloat(document.getElementById('gr-hours').value), 8);
   var out = parseFloat(document.getElementById('gr-out').value);
   if (isNaN(out)) out = 30;
   var design = parseFloat(document.getElementById('gr-design').value);
   if (isNaN(design)) design = 0;
-  var prop = parseFloat(document.getElementById('gr-prop').value) || 2.5;
-  var gas = parseFloat(document.getElementById('gr-gas').value) || 1.7;
-  var elec = (parseFloat(document.getElementById('gr-elec').value) || 18) / 100;
+  var prop = numOr(parseFloat(document.getElementById('gr-prop').value), 2.5);
+  var gas = numOr(parseFloat(document.getElementById('gr-gas').value), 1.7);
+  var elec = (numOr(parseFloat(document.getElementById('gr-elec').value), 18)) / 100;
 
   var W = S[0], D = S[1], door = S[2];
   var per = 2 * (W + D) - (att ? W : 0);

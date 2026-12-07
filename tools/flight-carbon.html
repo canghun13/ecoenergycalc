@@ -51,7 +51,7 @@
             </div>
             <div class="form-group">
               <label for="fl-passengers">Number of Passengers</label>
-              <input type="number" id="fl-passengers" value="1" min="1" max="20" />
+              <input type="number" id="fl-passengers" value="1" min="1" max="20" required />
             </div>
             <div class="form-group">
               <label for="fl-roundtrip">Round Trip?</label>
@@ -128,10 +128,12 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcFlight() {
   const dist = document.getElementById('fl-distance').value;
   const cls = document.getElementById('fl-class').value;
-  const pax = parseFloat(document.getElementById('fl-passengers').value) || 1;
+  const pax = numOr(parseFloat(document.getElementById('fl-passengers').value), 1);
   const rt = document.getElementById('fl-roundtrip').value === 'yes' ? 2 : 1;
 
   // Base kg CO2 per passenger one-way (economy), with radiative forcing

@@ -40,10 +40,10 @@
           <p>Wind and solar are both now cheaper than fossil fuels at utility scale. The question is which suits different applications — and when they complement each other. This comparison covers LCOE, capacity factors, and where each technology wins.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Wind vs Solar Output Estimator</h2>
-            <div class="form-group"><label for="ws-solar-mw">Solar Farm Size (MW)</label><input type="number" id="ws-solar-mw" value="100" min="1" max="1000" step="10" /></div>
-            <div class="form-group"><label for="ws-solar-cf">Solar Capacity Factor (%)</label><input type="number" id="ws-solar-cf" value="22" min="10" max="35" step="1" /></div>
-            <div class="form-group"><label for="ws-wind-mw">Wind Farm Size (MW)</label><input type="number" id="ws-wind-mw" value="100" min="1" max="1000" step="10" /></div>
-            <div class="form-group"><label for="ws-wind-cf">Wind Capacity Factor (%)</label><input type="number" id="ws-wind-cf" value="35" min="20" max="50" step="1" /></div>
+            <div class="form-group"><label for="ws-solar-mw">Solar Farm Size (MW)</label><input type="number" id="ws-solar-mw" value="100" min="1" max="1000" step="10" required /></div>
+            <div class="form-group"><label for="ws-solar-cf">Solar Capacity Factor (%)</label><input type="number" id="ws-solar-cf" value="22" min="10" max="35" step="1" required /></div>
+            <div class="form-group"><label for="ws-wind-mw">Wind Farm Size (MW)</label><input type="number" id="ws-wind-mw" value="100" min="1" max="1000" step="10" required /></div>
+            <div class="form-group"><label for="ws-wind-cf">Wind Capacity Factor (%)</label><input type="number" id="ws-wind-cf" value="35" min="20" max="50" step="1" required /></div>
             <button class="btn-primary" onclick="calcWindSolar()">Compare Output</button>
             <div class="result-box-tool" id="ws-result">
               <h3>Annual Output & Cost Comparison</h3>
@@ -138,11 +138,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcWindSolar() {
-  const solarMw=parseFloat(document.getElementById('ws-solar-mw').value)||100;
-  const solarCf=parseFloat(document.getElementById('ws-solar-cf').value)/100||0.22;
-  const windMw=parseFloat(document.getElementById('ws-wind-mw').value)||100;
-  const windCf=parseFloat(document.getElementById('ws-wind-cf').value)/100||0.35;
+  const solarMw=numOr(parseFloat(document.getElementById('ws-solar-mw').value), 100);
+  const solarCf=numOr(parseFloat(document.getElementById('ws-solar-cf').value) / 100, 0.22);
+  const windMw=numOr(parseFloat(document.getElementById('ws-wind-mw').value), 100);
+  const windCf=numOr(parseFloat(document.getElementById('ws-wind-cf').value) / 100, 0.35);
 
   const solarGwh=solarMw*solarCf*8760/1000;
   const windGwh=windMw*windCf*8760/1000;

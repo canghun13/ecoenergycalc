@@ -41,7 +41,7 @@
 
           <div class="calc-box" style="margin:32px 0;">
             <h2>Train vs Plane Carbon Calculator</h2>
-            <div class="form-group"><label for="tp-distance">Trip Distance (miles one-way)</label><input type="number" id="tp-distance" value="500" min="50" max="3000" step="50" /></div>
+            <div class="form-group"><label for="tp-distance">Trip Distance (miles one-way)</label><input type="number" id="tp-distance" value="500" min="50" max="3000" step="50" required /></div>
             <div class="form-group">
               <label for="tp-class">Flight Class</label>
               <select id="tp-class">
@@ -61,7 +61,7 @@
             </div>
             <div class="form-group">
               <label for="tp-trips">Number of Passengers</label>
-              <input type="number" id="tp-trips" value="1" min="1" max="10" />
+              <input type="number" id="tp-trips" value="1" min="1" max="10" required />
             </div>
             <button class="btn-primary" onclick="calcTrain()">Compare Carbon Footprint</button>
             <div class="result-box-tool" id="tp-result">
@@ -143,11 +143,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcTrain() {
-  const dist = parseFloat(document.getElementById('tp-distance').value) || 500;
+  const dist = numOr(parseFloat(document.getElementById('tp-distance').value), 500);
   const cls = document.getElementById('tp-class').value;
   const train = document.getElementById('tp-train').value;
-  const pax = parseFloat(document.getElementById('tp-trips').value) || 1;
+  const pax = numOr(parseFloat(document.getElementById('tp-trips').value), 1);
 
   const flightBase = 0.134; // kg CO2/pax-mile base
   const rfMultiplier = 1.9; // radiative forcing

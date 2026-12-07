@@ -40,11 +40,11 @@
             <h2>Compare Lifetime Emissions</h2>
             <div class="form-group">
               <label for="ev-annual-miles">Annual Miles Driven</label>
-              <input type="number" id="ev-annual-miles" placeholder="e.g. 12000" min="0" value="12000" />
+              <input type="number" id="ev-annual-miles" placeholder="e.g. 12000" min="0" value="12000" required />
             </div>
             <div class="form-group">
               <label for="ev-gas-mpg">Gas Car Fuel Economy (mpg)</label>
-              <input type="number" id="ev-gas-mpg" placeholder="e.g. 28" min="1" value="28" />
+              <input type="number" id="ev-gas-mpg" placeholder="e.g. 28" min="1" value="28" required />
             </div>
             <div class="form-group">
               <label for="ev-efficiency">EV Efficiency (miles per kWh)</label>
@@ -152,12 +152,14 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcCarVsEV() {
-  const miles = parseFloat(document.getElementById('ev-annual-miles').value) || 12000;
-  const mpg = parseFloat(document.getElementById('ev-gas-mpg').value) || 28;
-  const miPerKwh = parseFloat(document.getElementById('ev-efficiency').value) || 4;
+  const miles = numOr(parseFloat(document.getElementById('ev-annual-miles').value), 12000);
+  const mpg = numOr(parseFloat(document.getElementById('ev-gas-mpg').value), 28);
+  const miPerKwh = numOr(parseFloat(document.getElementById('ev-efficiency').value), 4);
   const grid = document.getElementById('ev-grid').value;
-  const years = parseFloat(document.getElementById('ev-years').value) || 10;
+  const years = numOr(parseFloat(document.getElementById('ev-years').value), 10);
 
   // Grid emissions (kg CO2 per kWh)
   const gridFactor = { coal_heavy: 0.70, average: 0.386, clean: 0.20, renewable: 0.05 };

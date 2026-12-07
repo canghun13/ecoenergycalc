@@ -48,7 +48,7 @@
             </div>
             <div class="form-group">
               <label for="fp-gph">Drip Rate per Faucet (gallons per hour)</label>
-              <input type="number" id="fp-gph" value="1" min="0.1" max="30" step="0.1" />
+              <input type="number" id="fp-gph" value="1" min="0.1" max="30" step="0.1" required />
               <small style="color:var(--text-muted);">Time how long the drip takes to fill a 1-cup measure: 225 seconds is 1 gallon an hour, 75 seconds is 3, 45 seconds is 5.</small>
             </div>
             <div class="form-group">
@@ -74,7 +74,7 @@
             </div>
             <div class="form-group">
               <label for="fp-wpf">Heat Cable Watts per Foot</label>
-              <input type="number" id="fp-wpf" value="7" min="1" max="15" step="0.5" />
+              <input type="number" id="fp-wpf" value="7" min="1" max="15" step="0.5" required />
               <small style="color:var(--text-muted);">Common thermostat-controlled pipe cables are 7 W per foot. Self-regulating cables list their output on the package.</small>
             </div>
             <div class="form-group">
@@ -84,15 +84,15 @@
             <h3 style="font-size:1rem;margin:20px 0 12px;">Weather and price</h3>
             <div class="form-group">
               <label for="fp-hours">Hours Below Freezing per Night</label>
-              <input type="number" id="fp-hours" value="12" min="1" max="24" step="1" />
+              <input type="number" id="fp-hours" value="12" min="1" max="24" step="1" required />
             </div>
             <div class="form-group">
               <label for="fp-nights">Hard-Freeze Nights per Winter</label>
-              <input type="number" id="fp-nights" value="10" min="1" max="150" step="1" />
+              <input type="number" id="fp-nights" value="10" min="1" max="150" step="1" required />
             </div>
             <div class="form-group">
               <label for="fp-elec">Electricity (¢/kWh)</label>
-              <input type="number" id="fp-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="fp-elec" value="18" min="3" max="60" step="0.5" required />
             </div>
             <button class="btn-primary" onclick="calcFrozenPipe()">Compare Freeze Protection Costs</button>
             <div class="result-box-tool" id="fp-result">
@@ -190,10 +190,12 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcFrozenPipe() {
   var n = parseFloat(document.getElementById('fp-faucets').value);
   if (isNaN(n)) n = 1;
-  var gph = parseFloat(document.getElementById('fp-gph').value) || 1;
+  var gph = numOr(parseFloat(document.getElementById('fp-gph').value), 1);
   var water = parseFloat(document.getElementById('fp-water').value);
   if (isNaN(water)) water = 6;
   var sewer = parseFloat(document.getElementById('fp-sewer').value);
@@ -201,12 +203,12 @@ function calcFrozenPipe() {
   var avg = document.getElementById('fp-avg').value === 'yes';
   var ft = parseFloat(document.getElementById('fp-ft').value);
   if (isNaN(ft)) ft = 15;
-  var wpf = parseFloat(document.getElementById('fp-wpf').value) || 7;
+  var wpf = numOr(parseFloat(document.getElementById('fp-wpf').value), 7);
   var lamp = parseFloat(document.getElementById('fp-lamp').value);
   if (isNaN(lamp)) lamp = 250;
-  var hours = parseFloat(document.getElementById('fp-hours').value) || 12;
-  var nights = parseFloat(document.getElementById('fp-nights').value) || 10;
-  var elec = (parseFloat(document.getElementById('fp-elec').value) || 18) / 100;
+  var hours = numOr(parseFloat(document.getElementById('fp-hours').value), 12);
+  var nights = numOr(parseFloat(document.getElementById('fp-nights').value), 10);
+  var elec = (numOr(parseFloat(document.getElementById('fp-elec').value), 18)) / 100;
 
   var gal = n * gph * hours;
   var drip = gal / 1000 * (water + sewer * (avg ? 4 : 1));

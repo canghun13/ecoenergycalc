@@ -41,9 +41,9 @@
 
           <div class="calc-box" style="margin:32px 0;">
             <h2>Whole-House Fan vs AC Cost Calculator</h2>
-            <div class="form-group"><label for="wf-hours">Hours of Use per Night</label><input type="number" id="wf-hours" value="6" min="1" max="14" /></div>
-            <div class="form-group"><label for="wf-season">Cooling Season Length (days)</label><input type="number" id="wf-season" value="120" min="30" max="200" /></div>
-            <div class="form-group"><label for="wf-rate">Electricity Rate (¢/kWh)</label><input type="number" id="wf-rate" value="18" min="5" max="40" step="0.5" /></div>
+            <div class="form-group"><label for="wf-hours">Hours of Use per Night</label><input type="number" id="wf-hours" value="6" min="1" max="14" required /></div>
+            <div class="form-group"><label for="wf-season">Cooling Season Length (days)</label><input type="number" id="wf-season" value="120" min="30" max="200" required /></div>
+            <div class="form-group"><label for="wf-rate">Electricity Rate (¢/kWh)</label><input type="number" id="wf-rate" value="18" min="5" max="40" step="0.5" required /></div>
             <div class="form-group"><label for="wf-fan-watt">Whole-House Fan Wattage</label>
               <select id="wf-fan-watt">
                 <option value="300">Standard (300W, 3,000-4,000 CFM)</option>
@@ -51,7 +51,7 @@
                 <option value="750">Extra-large (750W, 7,000+ CFM)</option>
               </select>
             </div>
-            <div class="form-group"><label for="wf-ac-btu">Central AC Size (BTU)</label><input type="number" id="wf-ac-btu" value="36000" min="18000" max="60000" step="6000" /></div>
+            <div class="form-group"><label for="wf-ac-btu">Central AC Size (BTU)</label><input type="number" id="wf-ac-btu" value="36000" min="18000" max="60000" step="6000" required /></div>
             <button class="btn-primary" onclick="calcWholeFan()">Compare Seasonal Cost</button>
             <div class="result-box-tool" id="wf-result">
               <h3>Seasonal Cost Comparison</h3>
@@ -130,12 +130,14 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcWholeFan() {
-  const hours = parseFloat(document.getElementById('wf-hours').value) || 6;
-  const season = parseFloat(document.getElementById('wf-season').value) || 120;
-  const rate = parseFloat(document.getElementById('wf-rate').value) / 100 || 0.18;
-  const fanWatt = parseFloat(document.getElementById('wf-fan-watt').value) || 500;
-  const btu = parseFloat(document.getElementById('wf-ac-btu').value) || 36000;
+  const hours = numOr(parseFloat(document.getElementById('wf-hours').value), 6);
+  const season = numOr(parseFloat(document.getElementById('wf-season').value), 120);
+  const rate = numOr(parseFloat(document.getElementById('wf-rate').value) / 100, 0.18);
+  const fanWatt = numOr(parseFloat(document.getElementById('wf-fan-watt').value), 500);
+  const btu = numOr(parseFloat(document.getElementById('wf-ac-btu').value), 36000);
 
   const seer = 14;
   const acKw = btu / seer / 1000;

@@ -32,9 +32,9 @@
           <p>Whether driving or flying produces more CO₂ depends on your trip distance, number of passengers, and vehicle. Enter your trip details to get the exact comparison.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Trip Carbon Comparison</h2>
-            <div class="form-group"><label for="df-dist">One-Way Distance (miles)</label><input type="number" id="df-dist" value="500" min="50" max="5000" step="50" /></div>
-            <div class="form-group"><label for="df-pass">Number of Passengers (in car)</label><input type="number" id="df-pass" value="2" min="1" max="6" step="1" /></div>
-            <div class="form-group"><label for="df-mpg">Car MPG</label><input type="number" id="df-mpg" value="30" min="15" max="60" step="1" /></div>
+            <div class="form-group"><label for="df-dist">One-Way Distance (miles)</label><input type="number" id="df-dist" value="500" min="50" max="5000" step="50" required /></div>
+            <div class="form-group"><label for="df-pass">Number of Passengers (in car)</label><input type="number" id="df-pass" value="2" min="1" max="6" step="1" required /></div>
+            <div class="form-group"><label for="df-mpg">Car MPG</label><input type="number" id="df-mpg" value="30" min="15" max="60" step="1" required /></div>
             <div class="form-group">
               <label for="df-flight">Flight Class</label>
               <select id="df-flight">
@@ -109,11 +109,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcDriveFly() {
-  const dist=parseFloat(document.getElementById('df-dist').value)||500;
-  const pass=Math.max(1,parseFloat(document.getElementById('df-pass').value)||2);
-  const mpg=parseFloat(document.getElementById('df-mpg').value)||30;
-  const classMult=parseFloat(document.getElementById('df-flight').value)||1;
+  const dist=numOr(parseFloat(document.getElementById('df-dist').value), 500);
+  const pass=Math.max(1,numOr(parseFloat(document.getElementById('df-pass').value), 2));
+  const mpg=numOr(parseFloat(document.getElementById('df-mpg').value), 30);
+  const classMult=numOr(parseFloat(document.getElementById('df-flight').value), 1);
 
   // Distance-dependent aviation model: a fixed takeoff/landing (LTO) burn per passenger
   // per flight, plus a per-mile cruise rate. This is why short flights are far worse

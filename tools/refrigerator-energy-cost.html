@@ -76,7 +76,7 @@
             </div>
             <div class="form-group">
               <label for="fridge-elec-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="fridge-elec-rate" value="18" min="1" step="0.1" />
+              <input type="number" id="fridge-elec-rate" value="18" min="1" step="0.1" required />
             </div>
             <button class="btn-primary" onclick="calcFridge()">Calculate Cost</button>
             <div class="result-box-tool" id="fridge-result">
@@ -175,6 +175,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // Federal maximum energy use for products made since Sept 15, 2014 (10 CFR 430.32(a)), kWh/yr,
 // in terms of adjusted volume AV = fresh-food volume + 1.76 x freezer volume.
 var FRIDGE = {
@@ -192,8 +194,8 @@ function calcFridge() {
   var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
   var type = document.getElementById('fridge-type').value, f = FRIDGE[type] || FRIDGE.top;
   var size = num('fridge-size') || f.size;
-  var es = parseFloat(document.getElementById('fridge-es').value) || 1;
-  var rate = (num('fridge-elec-rate') || 18) / 100;
+  var es = numOr(parseFloat(document.getElementById('fridge-es').value), 1);
+  var rate = (numOr(num('fridge-elec-rate'), 18)) / 100;
   var av = size * (1 - f.frz) + 1.76 * size * f.frz;
   var est = (f.a * av + f.b) * es;
   var label = num('fridge-label');

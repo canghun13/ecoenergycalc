@@ -51,17 +51,17 @@
             </div>
             <div class="form-group">
               <label for="sl-watts">Average Power Draw (W)</label>
-              <input type="number" id="sl-watts" value="87.5" min="5" max="300" step="0.5" />
+              <input type="number" id="sl-watts" value="87.5" min="5" max="300" step="0.5" required />
               <small style="color:var(--text-muted);">Midpoint of Starlink's published range. If you have a plug-in meter or the app's power reading, enter that instead.</small>
             </div>
             <div class="form-group">
               <label for="sl-hours">Hours On per Day</label>
-              <input type="number" id="sl-hours" value="24" min="1" max="24" step="0.5" />
+              <input type="number" id="sl-hours" value="24" min="1" max="24" step="0.5" required />
               <small style="color:var(--text-muted);">A sleep schedule in the Starlink app cuts this; 8 hours of sleep is 16 hours on.</small>
             </div>
             <div class="form-group">
               <label for="sl-elec">Electricity (¢/kWh)</label>
-              <input type="number" id="sl-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="sl-elec" value="18" min="3" max="60" step="0.5" required />
             </div>
             <h3 style="font-size:1rem;margin:20px 0 12px;">Off-grid: battery and solar</h3>
             <div class="form-group">
@@ -73,12 +73,12 @@
             </div>
             <div class="form-group">
               <label for="sl-batt">Battery Capacity (Wh)</label>
-              <input type="number" id="sl-batt" value="1000" min="50" max="50000" step="50" />
+              <input type="number" id="sl-batt" value="1000" min="50" max="50000" step="50" required />
               <small style="color:var(--text-muted);">Power stations list Wh. For a 12 V battery, multiply amp-hours by 12 (100 Ah × 12 V = 1,200 Wh).</small>
             </div>
             <div class="form-group">
               <label for="sl-sun">Peak Sun Hours per Day</label>
-              <input type="number" id="sl-sun" value="3.5" min="0.5" max="8" step="0.5" />
+              <input type="number" id="sl-sun" value="3.5" min="0.5" max="8" step="0.5" required />
               <small style="color:var(--text-muted);">Winter is the hard case: about 2–3 in the northern U.S., 3–4.5 in the South and Southwest.</small>
             </div>
             <div class="form-group">
@@ -189,16 +189,18 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function slPreset() {
   document.getElementById('sl-watts').value = document.getElementById('sl-kit').value;
 }
 function calcStarlink() {
-  var w = parseFloat(document.getElementById('sl-watts').value) || 87.5;
-  var hours = parseFloat(document.getElementById('sl-hours').value) || 24;
-  var elec = (parseFloat(document.getElementById('sl-elec').value) || 18) / 100;
-  var eff = parseFloat(document.getElementById('sl-path').value) || 0.85;
-  var batt = parseFloat(document.getElementById('sl-batt').value) || 1000;
-  var sun = parseFloat(document.getElementById('sl-sun').value) || 3.5;
+  var w = numOr(parseFloat(document.getElementById('sl-watts').value), 87.5);
+  var hours = numOr(parseFloat(document.getElementById('sl-hours').value), 24);
+  var elec = (numOr(parseFloat(document.getElementById('sl-elec').value), 18)) / 100;
+  var eff = numOr(parseFloat(document.getElementById('sl-path').value), 0.85);
+  var batt = numOr(parseFloat(document.getElementById('sl-batt').value), 1000);
+  var sun = numOr(parseFloat(document.getElementById('sl-sun').value), 3.5);
   var days = parseFloat(document.getElementById('sl-days').value);
   if (isNaN(days)) days = 1;
 

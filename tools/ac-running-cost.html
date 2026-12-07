@@ -59,7 +59,7 @@
 
             <div class="form-group" id="btu-group" style="display:none;">
               <label for="ac-btu">BTU Rating</label>
-              <input type="number" id="ac-btu" value="24000" min="1000" max="120000" />
+              <input type="number" id="ac-btu" value="24000" min="1000" max="120000" required />
             </div>
 
             <div class="form-group">
@@ -78,12 +78,12 @@
 
             <div class="form-group">
               <label for="ac-hours">Daily Usage Hours</label>
-              <input type="number" id="ac-hours" value="8" min="1" max="24" />
+              <input type="number" id="ac-hours" value="8" min="1" max="24" required />
             </div>
 
             <div class="form-group">
               <label for="ac-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="ac-rate" value="18" min="1" max="60" step="0.1" />
+              <input type="number" id="ac-rate" value="18" min="1" max="60" step="0.1" required />
               <small>U.S. average ~18¢/kWh. Check your bill for your exact rate.</small>
             </div>
 
@@ -226,6 +226,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 const acDefaults = {
   window_small:  { btu: 5000,  seer: 12 },
   window_medium: { btu: 10000, seer: 12 },
@@ -248,16 +250,16 @@ function updateDefaults() {
 
 function getBTU() {
   const type = document.getElementById('ac-type').value;
-  if (type === 'custom') return parseFloat(document.getElementById('ac-btu').value) || 24000;
+  if (type === 'custom') return numOr(parseFloat(document.getElementById('ac-btu').value), 24000);
   return acDefaults[type].btu;
 }
 
 function calcAC() {
   const btu = getBTU();
-  const seer = parseFloat(document.getElementById('ac-seer').value) || 14;
-  const hours = parseFloat(document.getElementById('ac-hours').value) || 8;
-  const rate = parseFloat(document.getElementById('ac-rate').value) / 100 || 0.18;
-  const months = parseFloat(document.getElementById('ac-months').value) || 3;
+  const seer = numOr(parseFloat(document.getElementById('ac-seer').value), 14);
+  const hours = numOr(parseFloat(document.getElementById('ac-hours').value), 8);
+  const rate = numOr(parseFloat(document.getElementById('ac-rate').value) / 100, 0.18);
+  const months = numOr(parseFloat(document.getElementById('ac-months').value), 3);
 
   const kw = btu / seer / 1000;
   const costPerHour = kw * rate;

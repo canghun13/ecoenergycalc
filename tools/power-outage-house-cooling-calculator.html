@@ -210,13 +210,15 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcOutageCooling() {
   var g = function (id, d) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
   var tin = g('oc-indoor', 68);
   var tout = g('oc-outdoor', 20);
-  var tauBase = parseFloat(document.getElementById('oc-house').value) || 22;
-  var windMult = parseFloat(document.getElementById('oc-wind').value) || 1;
-  var fireBoost = parseFloat(document.getElementById('oc-fire').value) || 0;
+  var tauBase = numOr(parseFloat(document.getElementById('oc-house').value), 22);
+  var windMult = numOr(parseFloat(document.getElementById('oc-wind').value), 1);
+  var fireBoost = numOr(parseFloat(document.getElementById('oc-fire').value), 0);
 
   var tau = tauBase * windMult;
   // An alternative heat source raises the temperature the house settles toward.

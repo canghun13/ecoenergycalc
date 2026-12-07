@@ -32,10 +32,10 @@
           <p>The right choice depends on how much of your home you need to cool. Central AC wins for whole-home cooling. Window units are cheaper for single rooms. Enter your details to compare.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Cooling Cost Comparison</h2>
-            <div class="form-group"><label for="ac-sqft">Area to Cool (sq ft)</label><input type="number" id="ac-sqft" value="1800" min="200" max="5000" step="100" /></div>
-            <div class="form-group"><label for="ac-hours">AC Hours per Day (summer avg)</label><input type="number" id="ac-hours" value="8" min="1" max="18" step="0.5" /></div>
-            <div class="form-group"><label for="ac-days">Cooling Season Length (days)</label><input type="number" id="ac-days" value="120" min="30" max="240" step="10" /></div>
-            <div class="form-group"><label for="ac-rate">Electricity Rate (¢/kWh)</label><input type="number" id="ac-rate" value="18" min="5" max="50" step="0.5" /></div>
+            <div class="form-group"><label for="ac-sqft">Area to Cool (sq ft)</label><input type="number" id="ac-sqft" value="1800" min="200" max="5000" step="100" required /></div>
+            <div class="form-group"><label for="ac-hours">AC Hours per Day (summer avg)</label><input type="number" id="ac-hours" value="8" min="1" max="18" step="0.5" required /></div>
+            <div class="form-group"><label for="ac-days">Cooling Season Length (days)</label><input type="number" id="ac-days" value="120" min="30" max="240" step="10" required /></div>
+            <div class="form-group"><label for="ac-rate">Electricity Rate (¢/kWh)</label><input type="number" id="ac-rate" value="18" min="5" max="50" step="0.5" required /></div>
             <button class="btn-primary" onclick="calcAC()">Compare Cooling Options</button>
             <div class="result-box-tool" id="ac-result">
               <h3>Annual Cooling Cost</h3>
@@ -108,11 +108,13 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcAC() {
-  const sqft=parseFloat(document.getElementById('ac-sqft').value)||1800;
-  const hours=parseFloat(document.getElementById('ac-hours').value)||8;
-  const days=parseFloat(document.getElementById('ac-days').value)||120;
-  const rate=parseFloat(document.getElementById('ac-rate').value)/100||0.18;
+  const sqft=numOr(parseFloat(document.getElementById('ac-sqft').value), 1800);
+  const hours=numOr(parseFloat(document.getElementById('ac-hours').value), 8);
+  const days=numOr(parseFloat(document.getElementById('ac-days').value), 120);
+  const rate=numOr(parseFloat(document.getElementById('ac-rate').value) / 100, 0.18);
 
   const totalHrs=hours*days;
   // Central AC SEER 16: 500W per 100 sqft running

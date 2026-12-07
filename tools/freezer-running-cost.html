@@ -75,7 +75,7 @@
             </div>
             <div class="form-group">
               <label for="fz-rate">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="fz-rate" value="18" min="1" step="0.1" />
+              <input type="number" id="fz-rate" value="18" min="1" step="0.1" required />
             </div>
             <button class="btn-primary" onclick="calcFreezer()">Calculate Cost</button>
             <div class="result-box-tool" id="fz-result">
@@ -183,6 +183,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // Federal maximum energy use, freezers made since Sept 15, 2014 (10 CFR 430.32(a)), kWh/yr,
 // with adjusted volume AV = 1.73 x volume.
 var FZ = {
@@ -197,8 +199,8 @@ function calcFreezer() {
   var num = function (id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
   var f = FZ[document.getElementById('fz-type').value] || FZ.chest;
   var size = num('fz-size') || f.size;
-  var es = parseFloat(document.getElementById('fz-es').value) || 1;
-  var rate = (num('fz-rate') || 18) / 100;
+  var es = numOr(parseFloat(document.getElementById('fz-es').value), 1);
+  var rate = (numOr(num('fz-rate'), 18)) / 100;
   var est = (f.a * 1.73 * size + f.b) * es;
   var label = num('fz-label');
   var kwh = label || est;

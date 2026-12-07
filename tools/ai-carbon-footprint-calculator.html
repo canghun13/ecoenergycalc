@@ -42,7 +42,7 @@
             <h2>Calculate Your AI Query Carbon Footprint</h2>
             <div class="form-group">
               <label for="ai-queries">Queries / Images per Day</label>
-              <input type="number" id="ai-queries" placeholder="e.g. 20" min="1" max="1000" step="1" value="20" />
+              <input type="number" id="ai-queries" placeholder="e.g. 20" min="1" max="1000" step="1" value="20" required />
             </div>
             <div class="form-group">
               <label for="ai-type">Typical Query Type</label>
@@ -150,10 +150,12 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcAiFootprint() {
-  const queries = parseFloat(document.getElementById('ai-queries').value) || 20;
-  const whPerQuery = parseFloat(document.getElementById('ai-type').value) || 0.34;
-  const emFactor = parseFloat(document.getElementById('ai-grid').value) || 0.386;
+  const queries = numOr(parseFloat(document.getElementById('ai-queries').value), 20);
+  const whPerQuery = numOr(parseFloat(document.getElementById('ai-type').value), 0.34);
+  const emFactor = numOr(parseFloat(document.getElementById('ai-grid').value), 0.386);
 
   const dailyWh = queries * whPerQuery;
   const annualKwh = dailyWh * 365 / 1000;

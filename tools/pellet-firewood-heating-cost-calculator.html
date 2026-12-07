@@ -42,7 +42,7 @@
             <h2>Pellet &amp; Firewood Heating Cost</h2>
             <div class="form-group">
               <label for="pf-size">Area the Stove Heats (sq ft)</label>
-              <input type="number" id="pf-size" value="2000" min="200" max="8000" step="100" />
+              <input type="number" id="pf-size" value="2000" min="200" max="8000" step="100" required />
               <small style="color:var(--text-muted);">The floor area the stove actually keeps warm. A stove in an open living area often heats less than the whole house.</small>
             </div>
             <div class="form-group">
@@ -56,17 +56,17 @@
             </div>
             <div class="form-group">
               <label for="pf-share">Share of Heat From the Stove (%)</label>
-              <input type="number" id="pf-share" value="100" min="10" max="100" step="5" />
+              <input type="number" id="pf-share" value="100" min="10" max="100" step="5" required />
               <small style="color:var(--text-muted);">100% if the stove is your main heat. Lower if a furnace or heat pump carries part of the load.</small>
             </div>
             <div class="form-group">
               <label for="pf-pellet">Pellet Price ($ per ton)</label>
-              <input type="number" id="pf-pellet" value="350" min="100" max="900" step="10" />
+              <input type="number" id="pf-pellet" value="350" min="100" max="900" step="10" required />
               <small style="color:var(--text-muted);">A ton is 50 bags of 40 lb. At $7 a bag that's $350.</small>
             </div>
             <div class="form-group">
               <label for="pf-peff">Pellet Stove Efficiency (%)</label>
-              <input type="number" id="pf-peff" value="78" min="40" max="95" step="1" />
+              <input type="number" id="pf-peff" value="78" min="40" max="95" step="1" required />
             </div>
             <div class="form-group">
               <label for="pf-cord">Firewood Price ($ per full cord)</label>
@@ -83,19 +83,19 @@
             </div>
             <div class="form-group">
               <label for="pf-gas">Natural Gas ($/therm)</label>
-              <input type="number" id="pf-gas" value="1.70" min="0.3" max="6" step="0.05" />
+              <input type="number" id="pf-gas" value="1.70" min="0.3" max="6" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="pf-prop">Propane ($/gallon)</label>
-              <input type="number" id="pf-prop" value="2.50" min="0.5" max="8" step="0.05" />
+              <input type="number" id="pf-prop" value="2.50" min="0.5" max="8" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="pf-oil">Heating Oil ($/gallon)</label>
-              <input type="number" id="pf-oil" value="3.80" min="1" max="8" step="0.05" />
+              <input type="number" id="pf-oil" value="3.80" min="1" max="8" step="0.05" required />
             </div>
             <div class="form-group">
               <label for="pf-elec">Electricity (¢/kWh)</label>
-              <input type="number" id="pf-elec" value="18" min="3" max="60" step="0.5" />
+              <input type="number" id="pf-elec" value="18" min="3" max="60" step="0.5" required />
             </div>
             <button class="btn-primary" onclick="calcPellet()">Compare Heating Costs</button>
             <div class="result-box-tool" id="pf-result">
@@ -187,21 +187,23 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 var PF_LOAD = { hot: 8, mixed: 18, cold: 28, veryCold: 40 };   // thousand BTU per sq ft per year
 var PF_COP = { hot: 2.5, mixed: 2.5, cold: 2.2, veryCold: 2.0 };
 function calcPellet() {
-  var size = parseFloat(document.getElementById('pf-size').value) || 2000;
+  var size = numOr(parseFloat(document.getElementById('pf-size').value), 2000);
   var zone = document.getElementById('pf-climate').value || 'mixed';
-  var share = Math.min(Math.max(parseFloat(document.getElementById('pf-share').value) || 100, 0), 100) / 100;
-  var pellet = parseFloat(document.getElementById('pf-pellet').value) || 350;
-  var peff = (parseFloat(document.getElementById('pf-peff').value) || 78) / 100;
+  var share = Math.min(Math.max(numOr(parseFloat(document.getElementById('pf-share').value), 100), 0), 100) / 100;
+  var pellet = numOr(parseFloat(document.getElementById('pf-pellet').value), 350);
+  var peff = (numOr(parseFloat(document.getElementById('pf-peff').value), 78)) / 100;
   var cord = parseFloat(document.getElementById('pf-cord').value);
   if (isNaN(cord)) cord = 300;
-  var weff = (parseFloat(document.getElementById('pf-weff').value) || 63) / 100;
-  var gas = parseFloat(document.getElementById('pf-gas').value) || 1.70;
-  var prop = parseFloat(document.getElementById('pf-prop').value) || 2.50;
-  var oil = parseFloat(document.getElementById('pf-oil').value) || 3.80;
-  var elec = (parseFloat(document.getElementById('pf-elec').value) || 18) / 100;
+  var weff = (numOr(parseFloat(document.getElementById('pf-weff').value), 63)) / 100;
+  var gas = numOr(parseFloat(document.getElementById('pf-gas').value), 1.70);
+  var prop = numOr(parseFloat(document.getElementById('pf-prop').value), 2.50);
+  var oil = numOr(parseFloat(document.getElementById('pf-oil').value), 3.80);
+  var elec = (numOr(parseFloat(document.getElementById('pf-elec').value), 18)) / 100;
   var cop = PF_COP[zone] || 2.5;
 
   var mm = size * (PF_LOAD[zone] || 18) * 1000 * share / 1e6;  // million BTU of heat needed

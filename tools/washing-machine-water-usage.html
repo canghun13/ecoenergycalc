@@ -49,19 +49,19 @@
             </div>
             <div class="form-group">
               <label for="wm-loads">Loads per Week</label>
-              <input type="number" id="wm-loads" value="5" min="1" max="30" step="1" />
+              <input type="number" id="wm-loads" value="5" min="1" max="30" step="1" required />
             </div>
             <div class="form-group">
               <label for="wm-water-rate">Water Rate ($/1,000 gallons)</label>
-              <input type="number" id="wm-water-rate" value="5.00" min="1" max="30" step="0.50" />
+              <input type="number" id="wm-water-rate" value="5.00" min="1" max="30" step="0.50" required />
             </div>
             <div class="form-group">
               <label for="wm-hot">Hot Water Ratio (%)</label>
-              <input type="number" id="wm-hot" value="30" min="0" max="100" step="10" />
+              <input type="number" id="wm-hot" value="30" min="0" max="100" step="10" required />
             </div>
             <div class="form-group">
               <label for="wm-elec">Electricity Rate (¢/kWh) — for water heating</label>
-              <input type="number" id="wm-elec" value="18" min="5" max="50" step="0.5" />
+              <input type="number" id="wm-elec" value="18" min="5" max="50" step="0.5" required />
             </div>
             <button class="btn-primary" onclick="calcWasherWater()">Calculate Water Usage</button>
             <div class="result-box-tool" id="wm-result">
@@ -193,16 +193,18 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function updateWMType() {
   // type selection updates placeholder only; actual calc reads the value
 }
 
 function calcWasherWater() {
-  var galPerLoad = parseFloat(document.getElementById('wm-type').value) || 45;
-  var loadsWk = parseFloat(document.getElementById('wm-loads').value) || 5;
-  var waterRate = parseFloat(document.getElementById('wm-water-rate').value) / 1000 || 0.005;
-  var hotPct = parseFloat(document.getElementById('wm-hot').value) / 100 || 0.30;
-  var elec = parseFloat(document.getElementById('wm-elec').value) / 100 || 0.18;
+  var galPerLoad = numOr(parseFloat(document.getElementById('wm-type').value), 45);
+  var loadsWk = numOr(parseFloat(document.getElementById('wm-loads').value), 5);
+  var waterRate = numOr(parseFloat(document.getElementById('wm-water-rate').value) / 1000, 0.005);
+  var hotPct = numOr(parseFloat(document.getElementById('wm-hot').value) / 100, 0.30);
+  var elec = numOr(parseFloat(document.getElementById('wm-elec').value) / 100, 0.18);
 
   var loadsYear = loadsWk * 52;
   var annualGal = galPerLoad * loadsYear;

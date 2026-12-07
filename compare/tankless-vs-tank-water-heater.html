@@ -32,7 +32,7 @@
           <p>Tankless water heaters eliminate standby losses and can save 20–34% on water heating costs. Whether the upgrade pays off depends on your usage and local rates. Calculate your specific situation below.</p>
           <div class="calc-box" style="margin:32px 0;">
             <h2>Tankless Water Heater Payback Calculator</h2>
-            <div class="form-group"><label for="wh-gallons">Daily Hot Water Use (gallons per person × people)</label><input type="number" id="wh-gallons" value="40" min="10" max="200" step="5" /></div>
+            <div class="form-group"><label for="wh-gallons">Daily Hot Water Use (gallons per person × people)</label><input type="number" id="wh-gallons" value="40" min="10" max="200" step="5" required /></div>
             <div class="form-group">
               <label for="wh-fuel">Fuel Type</label>
               <select id="wh-fuel" onchange="updateWHFuel()">
@@ -40,8 +40,8 @@
                 <option value="gas" selected>Natural Gas</option>
               </select>
             </div>
-            <div class="form-group" id="wh-elec-group" style="display:none;"><label for="wh-elec">Electricity Rate (¢/kWh)</label><input type="number" id="wh-elec" value="18" min="5" max="50" step="0.5" /></div>
-            <div class="form-group" id="wh-gas-group"><label for="wh-gas">Natural Gas Rate ($/therm)</label><input type="number" id="wh-gas" value="1.70" min="0.30" max="5" step="0.05" /></div>
+            <div class="form-group" id="wh-elec-group" style="display:none;"><label for="wh-elec">Electricity Rate (¢/kWh)</label><input type="number" id="wh-elec" value="18" min="5" max="50" step="0.5" required /></div>
+            <div class="form-group" id="wh-gas-group"><label for="wh-gas">Natural Gas Rate ($/therm)</label><input type="number" id="wh-gas" value="1.70" min="0.30" max="5" step="0.05" required /></div>
             <button class="btn-primary" onclick="calcTankless()">Calculate Payback</button>
             <div class="result-box-tool" id="wh-result">
               <h3>Tank vs Tankless Comparison</h3>
@@ -107,16 +107,18 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function updateWHFuel() {
   const fuel=document.getElementById('wh-fuel').value;
   document.getElementById('wh-elec-group').style.display=fuel==='electric'?'block':'none';
   document.getElementById('wh-gas-group').style.display=fuel==='gas'?'block':'none';
 }
 function calcTankless() {
-  const gal=parseFloat(document.getElementById('wh-gallons').value)||40;
+  const gal=numOr(parseFloat(document.getElementById('wh-gallons').value), 40);
   const fuel=document.getElementById('wh-fuel').value;
-  const elec=parseFloat(document.getElementById('wh-elec').value)/100||0.18;
-  const gas=parseFloat(document.getElementById('wh-gas').value)||1.70;
+  const elec=numOr(parseFloat(document.getElementById('wh-elec').value) / 100, 0.18);
+  const gas=numOr(parseFloat(document.getElementById('wh-gas').value), 1.70);
 
   // Energy to heat water: 8.33 BTU/lb/°F, 1 gal=8.33lb, rise 60°F (55→115°F)
   const btuPerGal=8.33*60; // BTUs per gallon

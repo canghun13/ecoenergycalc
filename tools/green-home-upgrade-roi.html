@@ -45,15 +45,15 @@
             </div>
             <div class="form-group">
               <label for="ghu-cost">Installation/Upgrade Cost ($)</label>
-              <input type="number" id="ghu-cost" value="5000" min="0" />
+              <input type="number" id="ghu-cost" value="5000" min="0" required />
             </div>
             <div class="form-group">
               <label for="ghu-annual-savings">Estimated Annual Energy Savings ($)</label>
-              <input type="number" id="ghu-annual-savings" value="500" min="0" />
+              <input type="number" id="ghu-annual-savings" value="500" min="0" required />
             </div>
             <div class="form-group">
               <label for="ghu-incentive">Federal/State Incentives ($)</label>
-              <input type="number" id="ghu-incentive" value="0" min="0" />
+              <input type="number" id="ghu-incentive" value="0" min="0" required />
             </div>
             <button class="btn-primary" onclick="calcGHU()">Calculate ROI</button>
             <div class="result-box-tool" id="ghu-result">
@@ -122,6 +122,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 const defaults = {
   solar: [20000, 1400, 6000],
   insulation: [5000, 500, 1200],
@@ -140,12 +142,12 @@ function updateDefaults() {
   }
 }
 function calcGHU() {
-  const cost = parseFloat(document.getElementById('ghu-cost').value) || 0;
-  const savings = parseFloat(document.getElementById('ghu-annual-savings').value) || 0;
-  const incentive = parseFloat(document.getElementById('ghu-incentive').value) || 0;
+  const cost = numOr(parseFloat(document.getElementById('ghu-cost').value), 0);
+  const savings = numOr(parseFloat(document.getElementById('ghu-annual-savings').value), 0);
+  const incentive = numOr(parseFloat(document.getElementById('ghu-incentive').value), 0);
 
-  const netCost = cost - incentive;
-  const payback = savings > 0 ? netCost / savings : Infinity;
+  const netCost = Math.max(0, cost - incentive);  // rebates can't push the cost below zero
+  const payback = netCost === 0 ? 0 : (savings > 0 ? netCost / savings : Infinity);
   const yr10 = savings * 10 - netCost;
   const yr20 = savings * 20 - netCost;
   const roi10 = netCost > 0 ? (yr10 / netCost) * 100 : 0;
@@ -157,7 +159,7 @@ function calcGHU() {
     <tr><td>Incentives/rebates</td><td>−${fmt(incentive)}</td></tr>
     <tr style="font-weight:700;"><td>Net cost</td><td>${fmt(netCost)}</td></tr>
     <tr><td>Annual savings</td><td>${fmt(savings)}</td></tr>
-    <tr><td>Simple payback</td><td>${payback.toFixed(1)} years</td></tr>
+    <tr><td>Simple payback</td><td>${isFinite(payback) ? payback.toFixed(1) + ' years' : 'Never (no savings)'}</td></tr>
     <tr><td>10-year net profit</td><td>${fmt(yr10)}</td></tr>
     <tr><td>20-year net profit</td><td>${fmt(yr20)}</td></tr>
     <tr><td>10-year ROI</td><td>${Math.round(roi10)}%</td></tr>

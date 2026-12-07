@@ -46,7 +46,7 @@
 
             <div class="form-group">
               <label for="hf-size">Home Size (sq ft)</label>
-              <input type="number" id="hf-size" value="1800" min="200" max="10000" />
+              <input type="number" id="hf-size" value="1800" min="200" max="10000" required />
             </div>
 
             <div class="form-group">
@@ -86,24 +86,24 @@
 
             <div class="form-group">
               <label for="hf-gas">Natural Gas Rate ($/therm)</label>
-              <input type="number" id="hf-gas" value="1.70" min="0.30" step="0.01" />
+              <input type="number" id="hf-gas" value="1.70" min="0.30" step="0.01" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">U.S. average ~$1.70/therm. Check your gas bill for your local rate.</small>
             </div>
 
             <div class="form-group">
               <label for="hf-elec">Electricity Rate (¢/kWh)</label>
-              <input type="number" id="hf-elec" value="18" min="5" step="0.1" />
+              <input type="number" id="hf-elec" value="18" min="5" step="0.1" required />
               <small style="color:var(--text-muted);font-size:0.82rem;margin-top:4px;display:block;">U.S. average ~18¢/kWh. Check your electric bill for your rate.</small>
             </div>
 
             <div class="form-group">
               <label for="hf-propane">Propane Rate ($/gallon)</label>
-              <input type="number" id="hf-propane" value="2.50" min="0.50" step="0.01" />
+              <input type="number" id="hf-propane" value="2.50" min="0.50" step="0.01" required />
             </div>
 
             <div class="form-group">
               <label for="hf-oil">Heating Oil Rate ($/gallon)</label>
-              <input type="number" id="hf-oil" value="3.80" min="1.00" step="0.01" />
+              <input type="number" id="hf-oil" value="3.80" min="1.00" step="0.01" required />
             </div>
 
             <button class="btn-primary" onclick="calcFuelCost()">Compare Heating Costs</button>
@@ -256,6 +256,8 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 // Annual heat load in kBTU per sq ft by climate zone (EIA-based estimates)
 const heatLoad = { hot: 8, mixed: 18, cold: 28, veryCold: 40 };
 
@@ -309,13 +311,13 @@ function ceilingFactor(h) {
 }
 
 function calcFuelCost() {
-  const size   = parseFloat(document.getElementById('hf-size').value) || 1800;
-  const hgt    = parseFloat(document.getElementById('hf-ceiling').value) || 8;
+  const size   = numOr(parseFloat(document.getElementById('hf-size').value), 1800);
+  const hgt    = numOr(parseFloat(document.getElementById('hf-ceiling').value), 8);
   const zone   = document.getElementById('hf-climate').value;
-  const gasR   = parseFloat(document.getElementById('hf-gas').value) || 1.70;
-  const elecR  = parseFloat(document.getElementById('hf-elec').value) || 18;
-  const propR  = parseFloat(document.getElementById('hf-propane').value) || 2.50;
-  const oilR   = parseFloat(document.getElementById('hf-oil').value) || 3.80;
+  const gasR   = numOr(parseFloat(document.getElementById('hf-gas').value), 1.70);
+  const elecR  = numOr(parseFloat(document.getElementById('hf-elec').value), 18);
+  const propR  = numOr(parseFloat(document.getElementById('hf-propane').value), 2.50);
+  const oilR   = numOr(parseFloat(document.getElementById('hf-oil').value), 3.80);
 
   const totalBtu = size * heatLoad[zone] * 1000 * ceilingFactor(hgt); // BTU/yr needed
 

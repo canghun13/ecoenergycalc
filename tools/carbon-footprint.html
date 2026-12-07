@@ -33,19 +33,19 @@
             <h2>Calculate Your Carbon Footprint</h2>
             <div class="form-group">
               <label for="cf-electricity">Monthly Electricity Usage (kWh)</label>
-              <input type="number" id="cf-electricity" placeholder="e.g. 886" min="0" value="886" />
+              <input type="number" id="cf-electricity" placeholder="e.g. 886" min="0" value="886" required />
             </div>
             <div class="form-group">
               <label for="cf-gas">Monthly Natural Gas Usage (therms)</label>
-              <input type="number" id="cf-gas" placeholder="e.g. 50" min="0" value="0" />
+              <input type="number" id="cf-gas" placeholder="e.g. 50" min="0" value="0" required />
             </div>
             <div class="form-group">
               <label for="cf-car-miles">Annual Car Miles Driven</label>
-              <input type="number" id="cf-car-miles" placeholder="e.g. 12000" min="0" value="12000" />
+              <input type="number" id="cf-car-miles" placeholder="e.g. 12000" min="0" value="12000" required />
             </div>
             <div class="form-group">
               <label for="cf-car-mpg">Car Fuel Efficiency (mpg)</label>
-              <input type="number" id="cf-car-mpg" placeholder="e.g. 28" min="1" value="28" />
+              <input type="number" id="cf-car-mpg" placeholder="e.g. 28" min="1" value="28" required />
             </div>
             <div class="form-group">
               <label for="cf-flights">Domestic Round Trips Per Year (flights under 6 hrs)</label>
@@ -163,13 +163,15 @@
 </main>
 <script src="/assets/js/nav.js"></script>
 <script>
+function numOr(v, d) { return (v === null || v === undefined || isNaN(v)) ? d : v; }
+
 function calcCarbonFootprint() {
-  const kwh = parseFloat(document.getElementById('cf-electricity').value) || 0;
-  const gas = parseFloat(document.getElementById('cf-gas').value) || 0;
-  const miles = parseFloat(document.getElementById('cf-car-miles').value) || 0;
-  const mpg = parseFloat(document.getElementById('cf-car-mpg').value) || 28;
-  const flights = parseFloat(document.getElementById('cf-flights').value) || 0;
-  const longhaul = parseFloat(document.getElementById('cf-longhaul').value) || 0;
+  const kwh = numOr(parseFloat(document.getElementById('cf-electricity').value), 0);
+  const gas = numOr(parseFloat(document.getElementById('cf-gas').value), 0);
+  const miles = numOr(parseFloat(document.getElementById('cf-car-miles').value), 0);
+  const mpg = numOr(parseFloat(document.getElementById('cf-car-mpg').value), 28);
+  const flights = numOr(parseFloat(document.getElementById('cf-flights').value), 0);
+  const longhaul = numOr(parseFloat(document.getElementById('cf-longhaul').value), 0);
   const diet = document.getElementById('cf-diet').value;
 
   // EPA factors
