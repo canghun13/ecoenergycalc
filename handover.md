@@ -15,7 +15,7 @@
 - 0 입력 시 깨지던 표시 보정: electric-bill(0 kWh → all-in 단가 "—"), green-home-upgrade-roi(순비용 음수·Infinity), insulation-savings·solar-panel-roi(절감 0 → "Never (no savings)", ROI "—").
 - solar-panel-savings: 시스템 크기 변경 시 이전 결과 숨김, Custom 칸이 비면 계산 안 함.
 - 브라우저 테스트(99개 계산기, 1,440건: 기본값·최솟값·빈칸·음수) 통과. 테스트 스크립트 `/home/claude/work/vtest.js`.
-- 남은 기존 버그(이번 범위 밖): humidifier-running-cost의 `<select onchange="setHumidifierDefaults()">` 함수가 없어 콘솔 에러(동작은 별도 리스너로 정상).
+- humidifier-running-cost: 없는 함수 `setHumidifierDefaults()`를 부르던 select onchange 제거(12/8, 콘솔 에러 해결. 종류 전환은 기존 리스너가 처리).
 - 결과가 음수로 나오는 경우(예: 업그레이드가 손해, 썸머스탯 설정이 이미 낮음)는 입력 오류가 아니라 실제 계산 결과라 그대로 둠.
 
 ## 0-AC2. 날짜 로캘
