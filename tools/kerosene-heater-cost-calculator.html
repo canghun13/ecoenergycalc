@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerosene Heater Cost &amp; Runtime Calculator – Per Hour, Per Gallon, Per Tank | EcoEnergyCalc</title>
+  <meta name="description" content="How long a kerosene heater runs on a gallon or a full tank, what it costs per hour and per month, and when kerosene beats propane or an electric space heater on price." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ecoenergycalc.com/tools/kerosene-heater-cost-calculator.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Kerosene Heater Cost & Runtime Calculator","url":"https://ecoenergycalc.com/tools/kerosene-heater-cost-calculator.html","description":"How long a kerosene heater runs on a gallon or a full tank, what it costs per hour and per month, and when kerosene beats propane or an electric space heater on price.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How long does a kerosene heater run on 1 gallon?","acceptedAnswer":{"@type":"Answer","text":"A gallon of kerosene holds about 135,000 BTU. A 10,000 BTU radiant heater burns it in about 13.5 hours, and a 23,000 BTU convection heater in about 6 hours. Turning the wick down stretches a gallon further, roughly in proportion to the lower heat output."}},
+    {"@type":"Question","name":"How much does it cost to run a kerosene heater per hour?","acceptedAnswer":{"@type":"Answer","text":"At $5 a gallon, a 10,000 BTU heater costs about 37 cents an hour and a 23,000 BTU heater about 85 cents. Eight hours a day for a month comes to about $89 and $204. Kerosene bought in pre-filled cans at a hardware store can cost twice as much per hour."}},
+    {"@type":"Question","name":"Is kerosene cheaper than propane for a portable heater?","acceptedAnswer":{"@type":"Answer","text":"Usually, if you buy kerosene from a pump. At $5 a gallon, kerosene heat costs about $3.70 per 100,000 BTU, versus about $4.37 from propane refilled at $4 a gallon and about $27 from 1-lb propane cylinders. Kerosene stays cheaper than refilled propane up to about $5.90 a gallon."}},
+    {"@type":"Question","name":"Is a kerosene heater cheaper to run than an electric space heater?","acceptedAnswer":{"@type":"Answer","text":"At typical prices, yes. Electric heat at 18 cents per kWh costs about $5.28 per 100,000 BTU, so kerosene is cheaper until it passes about $7.10 a gallon. A 23,000 BTU kerosene heater also puts out as much heat as four and a half 1,500-watt space heaters, which a single household circuit can't run."}},
+    {"@type":"Question","name":"Can I burn diesel or heating oil in a kerosene heater?","acceptedAnswer":{"@type":"Answer","text":"Not in an indoor wick heater. These heaters are made for clear 1-K kerosene; diesel, heating oil and 2-K kerosene clog the wick, smoke and smell, and give off more sulfur. Some forced-air jobsite heaters accept diesel, but those are for ventilated work areas, not living spaces."}}
+  ]}
+  </script>
+</head>
+<body>
+<main>
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-page-header">
+        <p class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Kerosene Heater Cost</p>
+        <span class="tool-category">Energy Savings</span>
+        <h1>Kerosene Heater Cost &amp; Runtime Calculator</h1>
+        <p>Find how many hours a gallon or a full tank lasts in your kerosene heater, what each hour and month costs, and how the same heat compares with propane and electric space heaters.</p>
+      </div>
+      <div class="tool-layout">
+        <div>
+          <div class="calc-box">
+            <h2>Kerosene Heater Runtime &amp; Cost</h2>
+            <div class="form-group">
+              <label for="kh-type">Heater Type</label>
+              <select id="kh-type" onchange="khPreset()">
+                <option value="10000|1.2" selected>Radiant wick heater (10,000 BTU, 1.2-gal tank)</option>
+                <option value="23000|1.9">Convection wick heater (23,000 BTU, 1.9-gal tank)</option>
+                <option value="50000|5">Forced-air heater (50,000 BTU, 5-gal tank) — ventilated work areas</option>
+                <option value="custom">Other (enter below)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="kh-btu">Heat Output (BTU/hr)</label>
+              <input type="number" id="kh-btu" value="10000" min="1000" max="250000" step="500" required />
+              <small style="color:var(--text-muted);">From the heater's label. If you run the wick turned down, lower this to match.</small>
+            </div>
+            <div class="form-group">
+              <label for="kh-tank">Fuel Tank Size (gallons)</label>
+              <input type="number" id="kh-tank" value="1.2" min="0.1" max="30" step="0.1" required />
+            </div>
+            <div class="form-group">
+              <label for="kh-hours">Hours of Use per Day</label>
+              <input type="number" id="kh-hours" value="8" min="0.5" max="24" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="kh-price">Kerosene Price ($ per gallon)</label>
+              <input type="number" id="kh-price" value="5" min="0.5" max="25" step="0.05" required />
+              <small style="color:var(--text-muted);">Pump price for 1-K kerosene. Pre-filled cans at hardware stores often cost $10 or more per gallon.</small>
+            </div>
+            <div class="form-group">
+              <label for="kh-propane">Propane Refill Price ($ per gallon), for comparison</label>
+              <input type="number" id="kh-propane" value="4" min="0.5" max="15" step="0.05" required />
+            </div>
+            <div class="form-group">
+              <label for="kh-elec">Electricity (¢/kWh), for comparison</label>
+              <input type="number" id="kh-elec" value="18" min="3" max="60" step="0.5" required />
+            </div>
+            <button class="btn-primary" onclick="calcKerosene()">Calculate Cost &amp; Runtime</button>
+            <div class="result-box-tool" id="kh-result">
+              <h3>Your Kerosene Heater</h3>
+              <div class="result-amount" id="kh-headline"></div>
+              <table id="kh-table" class="compact" style="width:100%;"></table>
+              <p class="result-note" id="kh-note"></p>
+              <p class="result-note">Kerosene holds about 135,000 BTU per gallon, propane about 91,500, and a kWh of electricity 3,412 BTU. Unvented heaters release all of their heat into the room, so the comparison treats kerosene, propane and plug-in electric heat as 100% delivered. Runtime assumes the heater burns at the rating you enter the whole time.</p>
+            </div>
+          </div>
+
+          <div class="article-body" style="margin-top:48px;">
+            <h2>How Long a Tank Lasts</h2>
+            <table class="compact" style="width:100%;">
+              <tr><th>Heater</th><th>Fuel per hour</th><th>Hours per gallon</th><th>Full tank</th></tr>
+              <tr><td>10,000 BTU radiant, 1.2 gal</td><td>0.074 gal</td><td>13.5 hrs</td><td>16 hrs (rated up to 14)</td></tr>
+              <tr><td>23,000 BTU convection, 1.9 gal</td><td>0.17 gal</td><td>5.9 hrs</td><td>11 hrs (rated 8–12)</td></tr>
+              <tr><td>50,000 BTU forced-air</td><td>0.37 gal</td><td>2.7 hrs</td><td>depends on tank</td></tr>
+            </table>
+            <p>Divide the heater's BTU rating into 135,000 and you get hours per gallon. The math lands close to what manufacturers print: Sengoku lists its 10,000 BTU HeatMate at up to 14 hours on a 1.2-gallon tank, and Dyna-Glo rates its 23,000 BTU convection heater at 8 to 12 hours on 1.9 gallons, depending on the kerosene grade and the age of the wick. A real tank runs a little short of the math because heaters don't burn to the last drop and a worn wick burns less evenly.</p>
+
+            <h2>Cost per Hour at Different Kerosene Prices</h2>
+            <table class="compact" style="width:100%;">
+              <tr><th>Kerosene price</th><th>10,000 BTU</th><th>23,000 BTU</th><th>Per 100,000 BTU</th></tr>
+              <tr><td>$4.00/gal</td><td>30¢/hr</td><td>68¢/hr</td><td>$2.96</td></tr>
+              <tr><td>$5.00/gal</td><td>37¢/hr</td><td>85¢/hr</td><td>$3.70</td></tr>
+              <tr><td>$6.00/gal</td><td>44¢/hr</td><td>$1.02/hr</td><td>$4.44</td></tr>
+              <tr><td>$10.00/gal (canned)</td><td>74¢/hr</td><td>$1.70/hr</td><td>$7.41</td></tr>
+            </table>
+            <p>Prices swing with the oil market and by region. In New York, where the state tracks delivered kerosene every week of the heating season, the statewide average was about $4.67 a gallon in December 2025 and climbed to about $6.00 by April 2026, according to NYSERDA. Pump prices at gas stations and farm stores follow the same trend. Pre-filled plastic cans sold next to the heaters cost far more per gallon; they're convenient for an emergency, but buying a 5-gallon kerosene can and filling it at a pump cuts the hourly cost roughly in half.</p>
+
+            <h2>Kerosene vs Propane vs Electric</h2>
+            <table class="compact" style="width:100%;">
+              <tr><th>Heat source</th><th>Price</th><th>Per 100,000 BTU</th></tr>
+              <tr><td>Kerosene (pump)</td><td>$5.00/gal</td><td>$3.70</td></tr>
+              <tr><td>Propane, refilled 20-lb tank</td><td>$4.00/gal</td><td>$4.37</td></tr>
+              <tr><td>Electric space heater</td><td>18¢/kWh</td><td>$5.28</td></tr>
+              <tr><td>Kerosene (pre-filled cans)</td><td>$10.00/gal</td><td>$7.41</td></tr>
+              <tr><td>Propane, 1-lb cylinders</td><td>$6.00 each</td><td>$27.12</td></tr>
+            </table>
+            <p>A gallon of kerosene carries about 48% more heat than a gallon of propane, which is why pump kerosene usually wins even when it costs more per gallon. The break-even points are easy to remember: kerosene beats refilled propane at $4 a gallon until kerosene passes about $5.90, and beats 18¢ electricity until about $7.10. Run your own prices in the calculator, since both lines move with your local rates.</p>
+            <p>Electric heat has two advantages the table doesn't show. It produces no combustion gases or moisture, and it can heat only the hours you need on a thermostat. Its limit is power: a 23,000 BTU kerosene heater puts out as much heat as four and a half 1,500-watt space heaters, more than one household circuit can carry. For keeping a cold room or a whole floor warm during an outage, see <a href="/tools/power-outage-house-cooling-calculator.html">how fast a house cools without power</a>.</p>
+
+            <h2>Indoor Safety</h2>
+            <ul>
+              <li><strong>Burn only clear 1-K kerosene.</strong> Never gasoline, camp fuel or diesel. Old or contaminated fuel and 2-K kerosene smoke, smell and clog the wick.</li>
+              <li><strong>Ventilate as the manual directs</strong>, usually a slightly opened window or a door open to the rest of the house, and run a battery carbon monoxide alarm. An unvented heater puts all of its exhaust into the room.</li>
+              <li><strong>Expect moisture.</strong> Burning a gallon of kerosene releases roughly a gallon of water vapor, which shows up as window condensation in a tight room.</li>
+              <li><strong>Refuel outdoors with the heater off and cool</strong>, and store kerosene in a blue container away from living space so it's never confused with gasoline (red).</li>
+              <li><strong>Check local rules.</strong> Some states and cities restrict unvented kerosene heaters in homes or rentals; landlords and insurers may too.</li>
+            </ul>
+            <p>Running a propane heater instead? The <a href="/tools/propane-heater-runtime-calculator.html">propane heater runtime calculator</a> covers 1-lb cylinders through 100-lb tanks. For a detached workshop, the <a href="/tools/garage-heater-cost-calculator.html">garage heater calculator</a> sizes the heater and compares a month of heat by fuel.</p>
+          </div>
+        </div>
+        <div>
+          <div class="adslot"><!-- AdSense --></div>
+          <div class="sidebar-box">
+            <h3>Related Calculators</h3>
+            <ul>
+              <li><a href="/tools/propane-heater-runtime-calculator.html">Propane Heater Runtime</a></li>
+              <li><a href="/tools/space-heater-cost-calculator.html">Space Heater Cost</a></li>
+              <li><a href="/tools/garage-heater-cost-calculator.html">Garage Heater Size &amp; Cost</a></li>
+              <li><a href="/tools/power-outage-house-cooling-calculator.html">Power Outage House Cooling</a></li>
+              <li><a href="/tools/heating-cost-by-fuel.html">Heating Cost by Fuel</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Related Guides</h3>
+            <ul>
+              <li><a href="/compare/propane-vs-heating-oil.html">Propane vs Heating Oil</a></li>
+              <li><a href="/blog/how-long-will-my-house-stay-warm-without-power.html">How Long Will My House Stay Warm Without Power?</a></li>
+              <li><a href="/compare/central-heat-vs-space-heater.html">Central Heat vs Space Heater</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Quick Facts</h3>
+            <ul>
+              <li>1 gallon kerosene: <strong>~135,000 BTU</strong></li>
+              <li>10,000 BTU heater: <strong>~13.5 hrs per gallon</strong></li>
+              <li>23,000 BTU heater: <strong>~6 hrs per gallon</strong></li>
+              <li>Beats 18¢ electric up to <strong>~$7.10/gal</strong></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Glossary</h3>
+            <ul>
+              <li><a href="/glossary/#btu">BTU</a></li>
+            </ul>
+          </div>
+          <div class="adslot" style="margin-top:20px;"><!-- AdSense --></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--surface);padding:48px 0;">
+    <div class="container">
+    <div class="article-body" style="max-width:800px;">
+      <h2>Frequently Asked Questions</h2>
+      <h3>How long does a kerosene heater run on 1 gallon?</h3>
+      <p>A gallon of kerosene holds about 135,000 BTU. A 10,000 BTU radiant heater burns it in about 13.5 hours, and a 23,000 BTU convection heater in about 6 hours. Turning the wick down stretches a gallon further, roughly in proportion to the lower heat output.</p>
+      <h3>How much does it cost to run a kerosene heater per hour?</h3>
+      <p>At $5 a gallon, a 10,000 BTU heater costs about 37 cents an hour and a 23,000 BTU heater about 85 cents. Eight hours a day for a month comes to about $89 and $204. Kerosene bought in pre-filled cans at a hardware store can cost twice as much per hour.</p>
+      <h3>Is kerosene cheaper than propane for a portable heater?</h3>
+      <p>Usually, if you buy kerosene from a pump. At $5 a gallon, kerosene heat costs about $3.70 per 100,000 BTU, versus about $4.37 from propane refilled at $4 a gallon and about $27 from 1-lb propane cylinders. Kerosene stays cheaper than refilled propane up to about $5.90 a gallon.</p>
+      <h3>Is a kerosene heater cheaper to run than an electric space heater?</h3>
+      <p>At typical prices, yes. Electric heat at 18 cents per kWh costs about $5.28 per 100,000 BTU, so kerosene is cheaper until it passes about $7.10 a gallon. A 23,000 BTU kerosene heater also puts out as much heat as four and a half 1,500-watt space heaters, which a single household circuit can't run.</p>
+      <h3>Can I burn diesel or heating oil in a kerosene heater?</h3>
+      <p>Not in an indoor wick heater. These heaters are made for clear 1-K kerosene; diesel, heating oil and 2-K kerosene clog the wick, smoke and smell, and give off more sulfur. Some forced-air jobsite heaters accept diesel, but those are for ventilated work areas, not living spaces.</p>
+    </div>
+    </div>
+  </section>
+</main>
+<script src="/assets/js/nav.js"></script>
+<script>
+var KH_BTU_GAL = 135000, LP_BTU_GAL = 91500, KWH_BTU = 3412;
+function khPreset() {
+  var v = document.getElementById('kh-type').value;
+  if (v === 'custom') return;
+  var p = v.split('|');
+  document.getElementById('kh-btu').value = p[0];
+  document.getElementById('kh-tank').value = p[1];
+  document.getElementById('kh-result').classList.remove('visible');
+}
+function calcKerosene() {
+  var btu = parseFloat(document.getElementById('kh-btu').value);
+  var tank = parseFloat(document.getElementById('kh-tank').value);
+  var hours = parseFloat(document.getElementById('kh-hours').value);
+  var price = parseFloat(document.getElementById('kh-price').value);
+  var lp = parseFloat(document.getElementById('kh-propane').value);
+  var elec = parseFloat(document.getElementById('kh-elec').value) / 100;
+  if ([btu, tank, hours, price, lp, elec].some(function (x) { return isNaN(x); }) || btu <= 0) return;
+
+  var galHr = btu / KH_BTU_GAL;
+  var hrsGal = KH_BTU_GAL / btu;
+  var runTank = tank * hrsGal;
+  var perHr = galHr * price;
+  var perDay = perHr * hours;
+  var galMonth = galHr * hours * 30;
+  var lpHr = btu / LP_BTU_GAL * lp;
+  var elHr = btu / KWH_BTU * elec;
+  var per100k = 100000 / KH_BTU_GAL * price;
+  var beLp = lp * KH_BTU_GAL / LP_BTU_GAL;
+  var beEl = elec * KH_BTU_GAL / KWH_BTU;
+  var money = function (v) { return v < 10 ? '$' + v.toFixed(2) : '$' + Math.round(v).toLocaleString('en-US'); };
+  var fmtH = function (h) { return h < 100 ? h.toFixed(1) : Math.round(h).toLocaleString('en-US'); };
+  var tankDays = runTank / hours;
+
+  var rows = '<tr><th>Item</th><th>Result</th></tr>' +
+    '<tr style="font-weight:700;"><td>Runtime on a full tank</td><td>' + fmtH(runTank) + ' hours</td></tr>' +
+    '<tr><td>Hours per gallon</td><td>' + fmtH(hrsGal) + '</td></tr>' +
+    '<tr><td>Kerosene burned per hour</td><td>' + galHr.toFixed(3) + ' gal</td></tr>' +
+    '<tr style="font-weight:700;"><td>Cost per hour</td><td>' + money(perHr) + '</td></tr>' +
+    '<tr><td>Cost per day (' + hours + ' hrs)</td><td>' + money(perDay) + '</td></tr>' +
+    '<tr><td>Per month (30 days)</td><td>' + money(perDay * 30) + ' · ' + galMonth.toFixed(1) + ' gal</td></tr>' +
+    '<tr><td>Cost per 100,000 BTU</td><td>' + money(per100k) + '</td></tr>' +
+    '<tr><td>Same heat from refilled propane</td><td>' + money(lpHr) + '/hr</td></tr>' +
+    '<tr><td>Same heat from electric heaters</td><td>' + money(elHr) + '/hr (' + (btu / 5118).toFixed(1) + '× 1,500 W)</td></tr>';
+
+  var cheaper = [];
+  if (perHr < lpHr) cheaper.push('refilled propane');
+  if (perHr < elHr) cheaper.push('electric heat');
+  var note = cheaper.length
+    ? 'At ' + money(price) + ' a gallon, kerosene is cheaper than ' + cheaper.join(' and ') + '. '
+    : 'At ' + money(price) + ' a gallon, kerosene costs more than both refilled propane and electric heat. ';
+  note += 'Kerosene breaks even with propane at about ' + money(beLp) + ' a gallon and with electricity at about ' + money(beEl) + '. ';
+  note += 'A full tank lasts about ' + (tankDays >= 1 ? tankDays.toFixed(1) + ' days' : fmtH(runTank) + ' hours') + ' at ' + hours + ' hours a day. ';
+  if (btu >= 30000) note += 'Heaters this size are for outdoor or well-ventilated work areas, not living spaces.';
+  else note += 'Indoors, burn only 1-K kerosene, ventilate as the manual directs and run a CO alarm.';
+
+  document.getElementById('kh-headline').textContent = money(perHr) + ' per hour, ' + fmtH(runTank) + ' hours per tank';
+  document.getElementById('kh-table').innerHTML = rows;
+  document.getElementById('kh-note').textContent = note;
+  var r = document.getElementById('kh-result');
+  r.classList.add('visible');
+  r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>

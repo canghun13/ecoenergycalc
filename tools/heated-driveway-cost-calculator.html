@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heated Driveway Cost Calculator – Cost Per Storm, Per Season &amp; Payback | EcoEnergyCalc</title>
+  <meta name="description" content="What an electric heated driveway or walkway costs per hour, per snowstorm and per winter, how many amps it draws, and whether it ever pays back against plowing." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ecoenergycalc.com/tools/heated-driveway-cost-calculator.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Heated Driveway Cost Calculator","url":"https://ecoenergycalc.com/tools/heated-driveway-cost-calculator.html","description":"What an electric heated driveway or walkway costs per hour, per snowstorm and per winter, how many amps it draws, and whether it ever pays back against plowing.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","datePublished":"2026-12-14","dateModified":"2026-12-14","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"How much does it cost to run a heated driveway per storm?","acceptedAnswer":{"@type":"Answer","text":"About $32 for a fully heated 20 by 20 foot driveway: 400 square feet at 50 watts per square foot draws 20 kW, and 6 hours of melting plus 3 hours of drying at 18 cents per kWh comes to $32.40. Heating only two pairs of tire tracks (about 160 square feet) cuts that to about $13."}},
+    {"@type":"Question","name":"How much does a heated driveway add to the electric bill in a winter?","acceptedAnswer":{"@type":"Answer","text":"Twelve storms of 9 hours each come to about $390 for a full 400 square foot driveway and about $155 for tire tracks at 18 cents per kWh. Snowier places with 20 or more events a season can pay two to three times that, and idle modes that keep the slab warm between storms add more."}},
+    {"@type":"Question","name":"How many amps does a heated driveway need?","acceptedAnswer":{"@type":"Answer","text":"At 50 watts per square foot and 240 volts, about 0.21 amps per square foot. A 400 square foot driveway draws about 83 amps, and because it runs for hours an electrician sizes the circuits at 125%, about 104 amps of breaker capacity. That is more than half of a 200-amp home service, so many full-coverage systems need a service upgrade."}},
+    {"@type":"Question","name":"Is a heated driveway worth the money?","acceptedAnswer":{"@type":"Answer","text":"Rarely on money alone for full coverage. A 400 square foot system at $18 per square foot installed costs about $7,200; replacing $600 a season of plowing while spending about $390 on power saves about $210 a year, a payback of over 30 years. Tire tracks, walkways and steps pay back much faster, and safety on a steep drive is often the real reason to install one."}},
+    {"@type":"Question","name":"Is a hydronic heated driveway cheaper to run than electric?","acceptedAnswer":{"@type":"Answer","text":"Usually, if it runs on natural gas. Gas at $1.70 per therm through an 85% efficient boiler costs about $2.00 per 100,000 BTU of heat, versus about $5.28 from electric cables at 18 cents per kWh. Hydronic systems cost more to install, though, because they need a boiler, pumps and antifreeze-filled tubing."}}
+  ]}
+  </script>
+</head>
+<body>
+<main>
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-page-header">
+        <p class="breadcrumb"><a href="/">Home</a> › <a href="/tools/">Tools</a> › Heated Driveway Cost</p>
+        <span class="tool-category">Energy Savings</span>
+        <h1>Heated Driveway Cost Calculator</h1>
+        <p>Estimate what an electric snow-melt driveway, walkway or set of tire tracks costs per hour, per storm and per winter, the electrical load it puts on your house, and how long it takes to pay back against plowing.</p>
+      </div>
+      <div class="tool-layout">
+        <div>
+          <div class="calc-box">
+            <h2>Electric Snow-Melt Running Cost</h2>
+            <div class="form-group">
+              <label for="hd-preset">Heated Area</label>
+              <select id="hd-preset" onchange="hdPreset()">
+                <option value="90">Walkway, 3 × 30 ft (90 sq ft)</option>
+                <option value="160">Tire tracks, 2-car drive, 20 ft long (160 sq ft)</option>
+                <option value="200">Full 1-car drive, 10 × 20 ft (200 sq ft)</option>
+                <option value="400" selected>Full 2-car drive, 20 × 20 ft (400 sq ft)</option>
+                <option value="600">Full drive, 20 × 30 ft (600 sq ft)</option>
+                <option value="custom">Other (enter below)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hd-area">Heated Area (sq ft)</label>
+              <input type="number" id="hd-area" value="400" min="10" max="5000" step="10" required />
+              <small style="color:var(--text-muted);">Only the area with heating cable or mats under it.</small>
+            </div>
+            <div class="form-group">
+              <label for="hd-watts">Heating Density (watts per sq ft)</label>
+              <input type="number" id="hd-watts" value="50" min="20" max="80" step="1" required />
+              <small style="color:var(--text-muted);">About 50 W for standard mats or cable at 3-inch spacing; some moderate-climate mats run near 39 W.</small>
+            </div>
+            <div class="form-group">
+              <label for="hd-melt">Melting Hours per Storm</label>
+              <input type="number" id="hd-melt" value="6" min="1" max="48" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="hd-after">After-Run (Drying) Hours per Storm</label>
+              <input type="number" id="hd-after" value="3" min="0" max="12" step="0.5" required />
+              <small style="color:var(--text-muted);">Most controllers keep running after the snow stops so meltwater doesn't refreeze.</small>
+            </div>
+            <div class="form-group">
+              <label for="hd-storms">Snow or Ice Events per Season</label>
+              <input type="number" id="hd-storms" value="12" min="1" max="100" step="1" required />
+            </div>
+            <div class="form-group">
+              <label for="hd-rate">Electricity (¢/kWh)</label>
+              <input type="number" id="hd-rate" value="18" min="3" max="60" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label for="hd-install">Installed Cost ($ per sq ft)</label>
+              <input type="number" id="hd-install" value="18" min="0" max="80" step="1" required />
+              <small style="color:var(--text-muted);">Typical installed range is about $12–$25 per sq ft; retrofits that replace the driveway cost more.</small>
+            </div>
+            <div class="form-group">
+              <label for="hd-plow">Current Snow Removal Cost per Season ($)</label>
+              <input type="number" id="hd-plow" value="600" min="0" max="20000" step="25" required />
+              <small style="color:var(--text-muted);">Plowing contract, per-visit charges or salt. Enter 0 if you shovel yourself.</small>
+            </div>
+            <button class="btn-primary" onclick="calcDriveway()">Calculate Running Cost</button>
+            <div class="result-box-tool" id="hd-result">
+              <h3>Your Heated Driveway</h3>
+              <div class="result-amount" id="hd-headline"></div>
+              <table id="hd-table" class="compact" style="width:100%;"></table>
+              <p class="result-note" id="hd-note"></p>
+              <p class="result-note">Cost = heated area × watts per sq ft ÷ 1,000 × hours × electricity rate. Amps assume a 240-volt system; electricians size continuous loads like snow melting at 125% of the running current. Payback compares installed cost with what you save on snow removal minus the electricity, before any repairs, maintenance or price changes.</p>
+            </div>
+          </div>
+
+          <div class="article-body" style="margin-top:48px;">
+            <h2>What One Storm Costs</h2>
+            <table class="compact" style="width:100%;">
+              <tr><th>Heated area</th><th>Power draw</th><th>Per hour</th><th>Per storm (9 hrs)</th><th>12-storm season</th></tr>
+              <tr><td>Walkway, 90 sq ft</td><td>4.5 kW</td><td>$0.81</td><td>$7.29</td><td>$87</td></tr>
+              <tr><td>Tire tracks, 160 sq ft</td><td>8 kW</td><td>$1.44</td><td>$12.96</td><td>$156</td></tr>
+              <tr><td>1-car drive, 200 sq ft</td><td>10 kW</td><td>$1.80</td><td>$16.20</td><td>$194</td></tr>
+              <tr><td>2-car drive, 400 sq ft</td><td>20 kW</td><td>$3.60</td><td>$32.40</td><td>$389</td></tr>
+              <tr><td>20 × 30 ft, 600 sq ft</td><td>30 kW</td><td>$5.40</td><td>$48.60</td><td>$583</td></tr>
+            </table>
+            <p>At 50 watts per square foot, 18¢ per kWh, and a storm of 6 hours melting plus 3 hours drying. Systems with automatic snow and moisture sensors only switch on when it's cold and precipitating, and makers estimate 50 to 150 hours of operation in a season for moderate snow climates. That's 6 to 17 storms of the size above. Lake-effect and mountain towns can run far longer.</p>
+
+            <h2>Why the Quoted Running Costs Don't Agree</h2>
+            <p>Search for heated driveway running costs and you'll see everything from "under $4 a storm" to "$30 a storm". Both can be right, for very different areas. A cost of 12¢ to 60¢ an hour fits 14 to 70 square feet of heated surface, a set of steps or a short walk. A full two-car driveway at 50 watts per square foot draws 20 kW, which is about $3.40 an hour at 17¢ per kWh, and roughly $30 for a storm with its drying cycle. If a quote doesn't say how many square feet and watts it assumes, run your own numbers above.</p>
+
+            <h2>The Electrical Load Is the Hidden Cost</h2>
+            <p>Snow-melt cable is one of the largest loads a house can have. At 240 volts, every square foot at 50 watts draws about 0.21 amps. A full 400 square foot driveway pulls about 83 amps for as long as it runs, and since the National Electrical Code treats it as a continuous load, the circuits are sized at 125%: about 104 amps of breaker capacity. On a 200-amp service that also feeds a furnace, water heater, range and dryer, that often means a service upgrade or a load-management relay that pauses the driveway when other big loads run. Tire tracks need about 33 amps (42 amps of circuit capacity), which is why they're the common retrofit. Ask your electrician for a load calculation before you price a system.</p>
+
+            <h2>Does It Ever Pay Back?</h2>
+            <p>On money alone, full coverage rarely does. Installed electric systems typically cost $12 to $25 per square foot, so a 400 square foot driveway runs about $4,800 to $10,000, more if the old slab has to come out. Against $600 a season of plowing, the electricity (about $390 a season in the example above) leaves about $210 a year of savings, a payback of more than 30 years. Tire tracks at $18 per square foot cost about $2,900 and spend about $156 on power, so the same $600 of plowing pays them back in roughly 6.5 years, if they're enough to replace the plow.</p>
+            <p>Where heated pavement earns its keep is safety: a steep driveway, an icy walk to the door, someone in the household who can't shovel or risk a fall. For those, heating only the walking and driving paths gets most of the benefit at a fraction of the cost and power.</p>
+
+            <h2>Ways to Cut the Running Cost</h2>
+            <ul>
+              <li><strong>Use an automatic controller with snow and moisture sensors</strong> rather than a manual switch, so the system runs only when it's needed.</li>
+              <li><strong>Skip idle or slab-warming modes</strong> unless you need instant melting; keeping the slab above freezing between storms can add many hours.</li>
+              <li><strong>Heat tire tracks and walkways</strong> instead of the whole surface.</li>
+              <li><strong>Look at hydronic heat with natural gas</strong> for large areas. Gas at $1.70 a therm through an 85% efficient boiler costs about $2.00 per 100,000 BTU, versus about $5.28 from electric cable at 18¢ per kWh, though the boiler, pumps and glycol tubing cost more to install.</li>
+            </ul>
+            <p>For other winter loads, see the <a href="/tools/block-heater-cost-calculator.html">block heater cost calculator</a>, the <a href="/tools/frozen-pipe-prevention-cost-calculator.html">frozen pipe prevention calculator</a> for heat cable, and <a href="/tools/heating-cost-by-fuel.html">heating cost by fuel</a> for gas versus electric heat prices where you live.</p>
+          </div>
+        </div>
+        <div>
+          <div class="adslot"><!-- AdSense --></div>
+          <div class="sidebar-box">
+            <h3>Related Calculators</h3>
+            <ul>
+              <li><a href="/tools/block-heater-cost-calculator.html">Block Heater Cost</a></li>
+              <li><a href="/tools/frozen-pipe-prevention-cost-calculator.html">Frozen Pipe Prevention Cost</a></li>
+              <li><a href="/tools/garage-heater-cost-calculator.html">Garage Heater Size &amp; Cost</a></li>
+              <li><a href="/tools/heating-cost-by-fuel.html">Heating Cost by Fuel</a></li>
+              <li><a href="/tools/appliance-energy-cost.html">Appliance Energy Cost</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Related Guides</h3>
+            <ul>
+              <li><a href="/blog/how-to-lower-your-heating-bill.html">How to Lower Your Heating Bill</a></li>
+              <li><a href="/compare/electric-heat-vs-gas-heat.html">Electric Heat vs Gas Heat</a></li>
+              <li><a href="/blog/why-did-my-electric-bill-go-up-when-i-used-less.html">Why Did My Electric Bill Go Up?</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Quick Facts</h3>
+            <ul>
+              <li>Typical density: <strong>~50 W per sq ft</strong></li>
+              <li>400 sq ft driveway: <strong>20 kW, ~83 A</strong></li>
+              <li>Per storm (9 hrs, 18¢): <strong>~$32</strong></li>
+              <li>Installed: <strong>~$12–$25 per sq ft</strong></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>Glossary</h3>
+            <ul>
+              <li><a href="/glossary/#kwh">kWh</a></li>
+            </ul>
+          </div>
+          <div class="adslot" style="margin-top:20px;"><!-- AdSense --></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--surface);padding:48px 0;">
+    <div class="container">
+    <div class="article-body" style="max-width:800px;">
+      <h2>Frequently Asked Questions</h2>
+      <h3>How much does it cost to run a heated driveway per storm?</h3>
+      <p>About $32 for a fully heated 20 by 20 foot driveway: 400 square feet at 50 watts per square foot draws 20 kW, and 6 hours of melting plus 3 hours of drying at 18 cents per kWh comes to $32.40. Heating only two pairs of tire tracks (about 160 square feet) cuts that to about $13.</p>
+      <h3>How much does a heated driveway add to the electric bill in a winter?</h3>
+      <p>Twelve storms of 9 hours each come to about $390 for a full 400 square foot driveway and about $155 for tire tracks at 18 cents per kWh. Snowier places with 20 or more events a season can pay two to three times that, and idle modes that keep the slab warm between storms add more.</p>
+      <h3>How many amps does a heated driveway need?</h3>
+      <p>At 50 watts per square foot and 240 volts, about 0.21 amps per square foot. A 400 square foot driveway draws about 83 amps, and because it runs for hours an electrician sizes the circuits at 125%, about 104 amps of breaker capacity. That is more than half of a 200-amp home service, so many full-coverage systems need a service upgrade.</p>
+      <h3>Is a heated driveway worth the money?</h3>
+      <p>Rarely on money alone for full coverage. A 400 square foot system at $18 per square foot installed costs about $7,200; replacing $600 a season of plowing while spending about $390 on power saves about $210 a year, a payback of over 30 years. Tire tracks, walkways and steps pay back much faster, and safety on a steep drive is often the real reason to install one.</p>
+      <h3>Is a hydronic heated driveway cheaper to run than electric?</h3>
+      <p>Usually, if it runs on natural gas. Gas at $1.70 per therm through an 85% efficient boiler costs about $2.00 per 100,000 BTU of heat, versus about $5.28 from electric cables at 18 cents per kWh. Hydronic systems cost more to install, though, because they need a boiler, pumps and antifreeze-filled tubing.</p>
+    </div>
+    </div>
+  </section>
+</main>
+<script src="/assets/js/nav.js"></script>
+<script>
+function hdPreset() {
+  var v = document.getElementById('hd-preset').value;
+  if (v === 'custom') return;
+  document.getElementById('hd-area').value = v;
+  document.getElementById('hd-result').classList.remove('visible');
+}
+function calcDriveway() {
+  var g = function (id) { return parseFloat(document.getElementById(id).value); };
+  var area = g('hd-area'), w = g('hd-watts'), melt = g('hd-melt'), after = g('hd-after');
+  var storms = g('hd-storms'), rate = g('hd-rate') / 100, inst = g('hd-install'), plow = g('hd-plow');
+  if ([area, w, melt, after, storms, rate, inst, plow].some(function (x) { return isNaN(x); }) || area <= 0 || w <= 0) return;
+
+  var kw = area * w / 1000;
+  var amps = kw * 1000 / 240;
+  var perHr = kw * rate;
+  var stormHrs = melt + after;
+  var perStorm = perHr * stormHrs;
+  var seasonKwh = kw * stormHrs * storms;
+  var season = perStorm * storms;
+  var install = area * inst;
+  var net = plow - season;
+  var money = function (v) { return v < 100 ? '$' + v.toFixed(2) : '$' + Math.round(v).toLocaleString('en-US'); };
+
+  var payTxt;
+  if (install === 0) payTxt = 'No install cost entered';
+  else if (net <= 0) payTxt = 'Never on money alone';
+  else payTxt = (install / net).toFixed(1) + ' years';
+
+  var rows = '<tr><th>Item</th><th>Result</th></tr>' +
+    '<tr><td>Power draw</td><td>' + kw.toFixed(1) + ' kW</td></tr>' +
+    '<tr><td>Current at 240 V</td><td>' + Math.round(amps) + ' A (circuits sized ~' + Math.round(amps * 1.25) + ' A)</td></tr>' +
+    '<tr><td>Cost per hour running</td><td>' + money(perHr) + '</td></tr>' +
+    '<tr style="font-weight:700;"><td>Cost per storm (' + stormHrs + ' hrs)</td><td>' + money(perStorm) + '</td></tr>' +
+    '<tr style="font-weight:700;"><td>Cost per season (' + storms + ' storms)</td><td>' + money(season) + '</td></tr>' +
+    '<tr><td>Electricity per season</td><td>' + Math.round(seasonKwh).toLocaleString('en-US') + ' kWh</td></tr>' +
+    '<tr><td>Installed cost</td><td>' + money(install) + '</td></tr>' +
+    '<tr><td>Yearly savings vs snow removal</td><td>' + (net > 0 ? money(net) : 'None (' + money(-net) + ' more)') + '</td></tr>' +
+    '<tr><td>Simple payback</td><td>' + payTxt + '</td></tr>';
+
+  var note = '';
+  if (amps * 1.25 >= 100) note += 'At about ' + Math.round(amps * 1.25) + ' amps of circuit capacity, this is likely more than half of a 200-amp service; get a load calculation before pricing it. ';
+  else if (amps * 1.25 >= 60) note += 'This needs dedicated circuits of about ' + Math.round(amps * 1.25) + ' amps; check your panel has room. ';
+  if (net <= 0) note += 'The electricity alone costs as much as or more than your current snow removal, so a heated surface makes sense here for safety or convenience, not savings. ';
+  else if (install / net > 20) note += 'A payback this long outlasts most warranties; heating only tire tracks or walkways shortens it. ';
+  note += 'Each extra storm adds about ' + money(perStorm) + '.';
+
+  document.getElementById('hd-headline').textContent = money(perStorm) + ' per storm, ' + money(season) + ' per season';
+  document.getElementById('hd-table').innerHTML = rows;
+  document.getElementById('hd-note').textContent = note;
+  var r = document.getElementById('hd-result');
+  r.classList.add('visible');
+  r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
