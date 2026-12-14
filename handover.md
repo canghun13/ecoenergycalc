@@ -1,3 +1,33 @@
+# EcoEnergyCalc 인수인계 — v53 세션 (2026-12-14, 주간 데이터)
+
+## 0-AD1. 데이터
+- Bing(페이지 리포트, 12/7 대비): 노출 35,454 → 36,213(+759), 클릭 863 → 862. 리포트가 기간이 밀리는 누적 창이라 클릭 증감은 의미가 작음.
+  - thermostat 블로그 +348 노출 / +12 클릭(5,518 / 176, CTR 3.2%) — 여전히 1위 수익원.
+  - ai-water 8,065 / 84(+224 / -1). "per prompt" 354 @4.7, 클릭 4(지난주 334 / 3). **제목 실험 1주차 — 판단 보류**, 12/21~12/28에 다시 볼 것.
+  - furnace-2028 +75 노출 / +3 클릭(334 / 22, CTR 6.6%). propane-vs-natural-gas +109.
+  - Bing에 처음 잡힌 페이지: propane-heater-runtime(42 / 1), propane-usage, christmas-lights, heat-pump-dryer-vs-electric, dual-fuel 블로그.
+  - 새 쿼리 1위: "how long can a mr heater run off of 100lb propane" 34 @6.0 → 0-AD2 보강.
+- GSC(9/12~12/11): 하루 노출 8~15, 순위 40~90. 10/19 이후 변화 없음. 발견됨-미색인 22(11월 신규 전부), 크롤링됨-미색인 18(thermostat 블로그 11/15 크롤분 포함).
+- GA(11/16~12/13): 활성 1,020(이전 4주 1,214 대비 -16%). bing 214, ddg 143, yahoo 63, ecosia 51, direct 524. Singapore 192·Ashburn·Shanghai는 봇 성격.
+
+## 0-AD2. ✅ 신규·보강 (c88522d)
+- **신규 `tools/kerosene-heater-cost-calculator.html`**: 갤런당·탱크당 가동시간, 시간·일·월 비용, 프로판(재충전)·전기 대비 100,000 BTU당 비용, 손익분기 등유 가격.
+  - 근거: 등유 135,000 BTU/gal(UAF), Sengoku 10k BTU 1.2 gal 최대 14시간, Dyna-Glo 23k BTU 1.9 gal 8~12시간, NYSERDA 뉴욕 등유 2025.12 $4.67 → 2026.4 약 $6.00.
+  - 기본 가격 $5/gal. 경쟁 회피: 캔 등유($10+) vs 주유소 가격 차이, 손익분기($5.90 vs 프로판, $7.10 vs 전기) 같은 롱테일.
+- **신규 `tools/heated-driveway-cost-calculator.html`**: 면적·W/sq ft·폭설 시간·건조 시간 → 시간당·폭설당·시즌 비용, 240V 전류(125% 회로), 설치비 대비 제설비 회수기간.
+  - 근거: 50 W/sq ft(일반 매트·케이블), 시즌 50~150시간(제조사), 설치 $12~25/sq ft(HomeAdvisor), NEC 연속부하 125%.
+  - 차별화: 제조사 페이지끼리 "폭설당 $4 미만"과 "$30"이 섞여 있음 → 면적 기준 차이를 설명. 전체 시공은 회수 30년+라는 솔직한 결론, 타이어 트랙 대안.
+- **보강 `tools/propane-heater-runtime-calculator.html`**: 제목에 100 lb 추가("1 lb, 20 lb & 100 lb Tank Hours & Cost"), FAQ "How long will a Mr. Heater run on a 100 lb propane tank?", Quick Facts에 100 lb 항목 추가.
+- 연결: tools 허브 카드 2개, 홈 '난방 시즌' 목록 2개, 사이트맵(137 URL), llms.txt, garage/space/power-outage(등유), block-heater/frozen-pipe(진입로) 관련 링크.
+- 검증: checks.py 0건, 입력검증 테스트 65건 통과, 375/1280 가로 넘침 없음.
+
+## 0-AD3. 다음에 볼 것
+- 등유·진입로 계산기 Bing 노출(2~3주 뒤). 진입로는 겨울 시즌성 → 1월 데이터로 판단.
+- ai-water 제목 실험 판단(0-AB2 기준선).
+- 퍼니스 2028 규정: DOE 연기 결정이나 법원 재판결이 나오면 즉시 갱신.
+
+---
+
 # EcoEnergyCalc 인수인계 — v52-2 세션 (2026-12-07, 점검 3건 수정)
 
 ## ⚠ 0-AC0. 이 파일의 위치가 바뀜
